@@ -3,7 +3,7 @@ import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import CountUp from '@/components/ui/CountUp';
-import { PACKAGES, PROCESS, SERVICES, TESTIMONIALS } from '@/content/homepage';
+import { JURISDICTIONS, PACKAGES, PROCESS, SERVICES, TESTIMONIALS } from '@/content/homepage';
 
 const TRUST_STATS = [
   { value: SERVICES.length, label: 'Service lines' },
@@ -51,6 +51,22 @@ export default function Testimonials() {
               </figure>
             </Reveal>
           ))}
+        </div>
+
+        <div className="mt-14 border-y border-ivory/15 py-6">
+          <p className="text-center text-[10px] font-semibold uppercase tracking-eyebrow text-gold-200">
+            Jurisdictions we work with
+          </p>
+          <ul
+            aria-label="Jurisdictions we work with"
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:gap-x-8"
+          >
+            {JURISDICTIONS.map((jurisdiction) => (
+              <li key={jurisdiction} className="font-display text-lg font-medium text-secondary/90 sm:text-xl">
+                {jurisdiction}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-16 grid grid-cols-2 border-t border-ivory/15 pt-8 md:grid-cols-4">

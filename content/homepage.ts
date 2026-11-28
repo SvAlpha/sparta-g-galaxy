@@ -170,6 +170,8 @@ export const PROCESS = [
 export const PROCESS_SCOPE_NOTE =
   'Sparta G prepares, files and follows up your applications. Final approvals and issuance rest with the relevant UAE government departments and free zone authorities, and timelines depend on those entities.';
 
+export const JURISDICTIONS = ['DMCC', 'IFZA', 'DIFC', 'ADGM', 'Meydan', 'RAKEZ'];
+
 // Sample testimonials: replace with verified client details before publishing.
 export const TESTIMONIALS = [
   {

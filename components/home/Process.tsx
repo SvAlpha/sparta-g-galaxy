@@ -8,40 +8,57 @@ export default function Process() {
   return (
     <Section tone="ivory" ariaLabel="Our process">
       <Container>
-        <SectionHeading
-          eyebrow="How we work"
-          title={
-            <>
-              A process with clear <em className="italic text-gold-700">ownership.</em>
-            </>
-          }
-          lead="You always know what is being prepared, what has been filed, and what comes next."
-        />
-
-        <ol className="ms-4 mt-16 max-w-3xl border-s border-gold-500/40">
-          {PROCESS.map((step, i) => (
-            <li key={step.title} className="relative pb-10 ps-10 last:pb-0 sm:ps-12">
-              <span
-                aria-hidden
-                className="absolute -start-4 top-0 flex h-8 w-8 items-center justify-center bg-ivory font-display text-xs tabular-nums text-gold-700"
-              >
-                0{i + 1}
-              </span>
-              <Reveal delay={i * 0.08}>
-                <h3 className="font-display text-2xl font-medium leading-tight text-navy-950 sm:text-[30px]">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-light-body">{step.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-
-        <Reveal delay={0.2}>
-          <div className="mt-14 flex max-w-3xl items-start gap-5 border-s border-gold-500/50 ps-5">
-            <p className="text-[15px] leading-relaxed text-light-body">{PROCESS_SCOPE_NOTE}</p>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="self-start lg:col-span-4 lg:sticky lg:top-32">
+            <SectionHeading
+              eyebrow="How we work"
+              title={
+                <>
+                  A process with clear <em className="italic text-gold-700">ownership.</em>
+                </>
+              }
+              lead="You always know what is being prepared, what has been filed, and what comes next."
+            />
           </div>
-        </Reveal>
+
+          <div className="lg:col-span-8">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute bottom-6 start-6 top-6 w-px bg-gold-500/50"
+              />
+              <ol className="space-y-0">
+                {PROCESS.map((step, i) => (
+                  <li key={step.title} className="relative flex gap-6 pb-10 last:pb-0">
+                    <span
+                      aria-hidden
+                      className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-gold-700 bg-ivory font-display text-lg tabular-nums text-gold-700"
+                    >
+                      0{i + 1}
+                    </span>
+                    <Reveal delay={i * 0.08} className="pt-1">
+                      <h3 className="font-display text-2xl font-medium leading-tight text-navy-950 sm:text-[30px]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-light-body">{step.body}</p>
+                      {step.title === 'Visa' && (
+                        <p className="mt-3 text-sm leading-relaxed text-light-body">
+                          Sample: Investor visas and Emirates IDs coordinated alongside your license.
+                        </p>
+                      )}
+                    </Reveal>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <Reveal delay={0.2}>
+              <div className="mt-12 border-s border-gold-500/50 ps-5">
+                <p className="text-[15px] leading-relaxed text-light-body">{PROCESS_SCOPE_NOTE}</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </Container>
     </Section>
   );

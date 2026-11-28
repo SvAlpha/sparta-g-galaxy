@@ -146,19 +146,23 @@ export const PACKAGES: Pack[] = [
 
 export const PROCESS = [
   {
-    title: 'Understand',
+    title: 'Consultation',
     body: 'We review your activities, ownership, location needs and budget to identify the jurisdiction that actually fits.',
   },
   {
-    title: 'Plan',
+    title: 'Jurisdiction',
     body: 'You receive a clear proposal — entities, activities, visas, banking path and cost — before anything is filed.',
   },
   {
-    title: 'Establish',
+    title: 'Licensing',
     body: 'We prepare and file applications, follow up with the authorities and coordinate banking until your license is issued.',
   },
   {
-    title: 'Support',
+    title: 'Banking',
+    body: 'Corporate bank account opening support with the banks suited to your profile and activity.',
+  },
+  {
+    title: 'Visa',
     body: 'Visas, Emirates IDs, renewals and PRO dealings — a familiar team when you need one.',
   },
 ];

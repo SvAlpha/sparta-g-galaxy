@@ -10,13 +10,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy-900 text-ivory">
-      <Container className="pb-10 pt-20">
+    <footer className="geometric-pattern border-t border-gold-500/25 bg-navy-950 text-ivory">
+      <Container className="pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Logo light />
-            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ivory/60">
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-secondary">
               Business setup and corporate services in the UAE — company formation, banking and PRO
               support for founders, groups and international companies.
             </p>
@@ -30,9 +30,9 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-ivory/70 transition-colors duration-200 hover:border-gold hover:text-gold"
+                    className="grid h-11 w-11 place-items-center rounded-btn border border-gold-500/35 text-secondary transition-colors duration-200 hover:border-gold-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
-                    <Icon aria-hidden className="h-4 w-4" />
+                    <Icon aria-hidden strokeWidth={1.5} className="h-4 w-4" />
                   </a>
                 );
               })}
@@ -41,11 +41,11 @@ export default function Footer() {
 
           {/* Explore */}
           <nav aria-label="Footer" className="lg:col-span-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold">Explore</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold-200">Explore</h3>
             <ul className="mt-5 space-y-3">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="text-sm text-ivory/70 transition-colors hover:text-gold">
+                  <a href={item.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {item.label}
                   </a>
                 </li>
@@ -55,11 +55,11 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold">Services</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold-200">Services</h3>
             <ul className="mt-5 space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="text-sm text-ivory/70 transition-colors hover:text-gold">
+                  <a href={s.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {s.label}
                   </a>
                 </li>
@@ -69,21 +69,21 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold">Contact</h3>
-            <ul className="mt-5 space-y-4 text-sm text-ivory/70">
+            <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold-200">Contact</h3>
+            <ul className="mt-5 space-y-4 text-sm text-secondary">
               <li className="flex items-start gap-3">
-                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <MapPin aria-hidden strokeWidth={1.5} className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
                 <span>{CONTACT.address}</span>
               </li>
               <li>
-                <a href={CONTACT.phoneHref} className="flex items-center gap-3 transition-colors hover:text-gold">
-                  <Phone aria-hidden className="h-4 w-4 shrink-0 text-gold" />
+                <a href={CONTACT.phoneHref} className="flex min-h-11 items-center gap-3 transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                  <Phone aria-hidden strokeWidth={1.5} className="h-4 w-4 shrink-0 text-gold-500" />
                   {CONTACT.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 transition-colors hover:text-gold">
-                  <Mail aria-hidden className="h-4 w-4 shrink-0 text-gold" />
+                <a href={`mailto:${CONTACT.email}`} className="flex min-h-11 items-center gap-3 transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                  <Mail aria-hidden strokeWidth={1.5} className="h-4 w-4 shrink-0 text-gold-500" />
                   {CONTACT.email}
                 </a>
               </li>
@@ -91,13 +91,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-ivory/45 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-secondary md:flex-row md:items-center md:justify-between">
           <span>© {year} Sparta G Consultancy. All rights reserved.</span>
           <nav aria-label="Legal">
             <ul className="flex gap-6">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="transition-colors hover:text-gold">
+                  <a href={l.href} className="transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {l.label}
                   </a>
                 </li>

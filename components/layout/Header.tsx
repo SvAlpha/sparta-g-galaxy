@@ -29,9 +29,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false); // desktop dropdown
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const dropdownRef = useRef<HTMLLIElement>(null);
-
-  const onDark = !scrolled && !menuOpen;
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -77,10 +75,11 @@ export default function Header() {
     <Link
       key={item.label}
       href={item.href}
+      aria-current={pathname === item.href ? 'page' : undefined}
       className={clsx(
-        'relative py-2 text-[14px] font-medium tracking-[0.01em] transition-colors duration-200',
-        'after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none',
-        onDark ? 'text-ivory/85 hover:text-ivory' : 'text-slate hover:text-navy',
+        'relative min-h-11 py-2 text-sm font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
+        'after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
+        'text-ivory/90 hover:text-gold-200',
       )}
     >
       {item.label}
@@ -91,22 +90,24 @@ export default function Header() {
     <header
       className={clsx(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        onDark ? 'bg-transparent' : 'border-b border-sand bg-white text-navy',
+        !scrolled && !menuOpen
+          ? 'bg-transparent'
+          : 'border-b border-gold-500/25 bg-navy-950/95 text-ivory shadow-sm shadow-black/10 backdrop-blur-xl',
       )}
     >
-      <div aria-hidden className="h-px w-full bg-gold/80" />
+      <div aria-hidden className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
 
       <Container>
         <div className="flex h-[84px] items-center justify-between gap-6 lg:h-[92px]">
-          <Logo light={onDark} />
+          <Logo light />
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-6 xl:gap-7 lg:flex">
             {navLink(NAV_ITEMS[0])}
             {navLink(NAV_ITEMS[1])}
 
             {/* Services dropdown */}
-            <li
+            <div
               ref={dropdownRef}
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
@@ -117,10 +118,7 @@ export default function Header() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
-                className={clsx(
-                  'inline-flex items-center gap-1.5 py-2 text-[14px] font-medium tracking-[0.01em] transition-colors duration-200',
-                  onDark ? 'text-ivory/85 hover:text-ivory' : 'text-slate hover:text-navy',
-                )}
+                className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-medium tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
               >
                 Services
                 <ChevronDown
@@ -131,13 +129,13 @@ export default function Header() {
 
               <AnimatePresence>
                 {servicesOpen && (
-                  <div className="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4">
+                  <div className="absolute start-1/2 top-full w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 pt-4">
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.22, ease: EASE }}
-                      className="overflow-hidden rounded-card border border-sand bg-white p-2 shadow-refined"
+                      className="overflow-hidden rounded-card border border-gold-500/25 bg-navy-900 p-2 shadow-soft"
                     >
                       <ul className="grid gap-1 sm:grid-cols-2">
                         {SERVICES.map((s: ServiceItem) => {
@@ -146,38 +144,38 @@ export default function Header() {
                             <li key={s.label}>
                               <Link
                                 href={s.href}
-                                className="group flex items-start gap-3 rounded-[8px] px-4 py-3 transition-colors duration-150 hover:bg-ivory"
+                                className="group flex min-h-14 items-start gap-3 rounded-btn px-4 py-3 transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                               >
-                                <Icon aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 text-navy transition-colors group-hover:text-gold-700" />
+                                <Icon aria-hidden strokeWidth={1.5} className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold-500 transition-colors" />
                                 <span>
-                                  <span className="block text-sm font-semibold text-navy">{s.label}</span>
-                                  <span className="mt-0.5 block text-[13px] leading-snug text-slate-soft">{s.short}</span>
+                                  <span className="block text-sm font-semibold text-ivory">{s.label}</span>
+                                  <span className="mt-0.5 block text-[13px] leading-snug text-secondary">{s.short}</span>
                                 </span>
                               </Link>
                             </li>
                           );
                         })}
                       </ul>
-                      <div className="mt-2 flex items-center justify-between border-t border-sand px-4 py-3">
+                      <div className="mt-2 flex items-center justify-between border-t border-white/10 px-4 py-3">
                         <Link
                           href="/services"
                           className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-700 hover:text-navy"
                         >
                           All services
                         </Link>
-                        <span aria-hidden className="h-px w-16 bg-sand" />
+                        <span aria-hidden className="h-px w-16 bg-gold-500/50" />
                       </div>
                     </motion.div>
                   </div>
                 )}
               </AnimatePresence>
-            </li>
+            </div>
 
             {NAV_ITEMS.slice(2).map(navLink)}
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button href="/contact" className="hidden h-12 !px-5 sm:inline-flex">
+            <Button href="/contact" variant="outlineLight" className="hidden !px-5 sm:inline-flex">
               Book a Consultation
             </Button>
 
@@ -188,8 +186,7 @@ export default function Header() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
               className={clsx(
-                'grid h-12 w-12 place-items-center rounded-btn border transition-colors lg:hidden',
-                onDark ? 'border-white/30 text-ivory hover:border-white' : 'border-sand-deep text-navy hover:border-navy',
+                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-ivory transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 lg:hidden',
               )}
             >
               {menuOpen ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
@@ -208,7 +205,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="overflow-hidden border-b border-sand bg-white lg:hidden"
+            className="overflow-hidden border-b border-gold-500/25 bg-navy-950 lg:hidden"
           >
             <Container className="pb-10 pt-6">
               <nav aria-label="Mobile" className="flex flex-col">
@@ -216,24 +213,24 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="border-b border-sand/70 py-4 font-display text-[24px] text-navy"
+                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     {item.label}
                   </Link>
                 ))}
 
                 {/* Services disclosure */}
-                <div className="border-b border-sand/70">
+                <div className="border-b border-white/10">
                   <button
                     type="button"
                     aria-expanded={mobileServicesOpen}
                     onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="flex w-full items-center justify-between py-4 font-display text-[24px] text-navy"
+                    className="flex min-h-14 w-full items-center justify-between py-4 text-start font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     Services
                     <ChevronDown
                       aria-hidden
-                      className={clsx('h-5 w-5 text-slate-soft transition-transform duration-200', mobileServicesOpen && 'rotate-180')}
+                      className={clsx('h-5 w-5 text-gold-500 transition-transform duration-200', mobileServicesOpen && 'rotate-180')}
                     />
                   </button>
                   <AnimatePresence initial={false}>
@@ -245,16 +242,16 @@ export default function Header() {
                         transition={{ duration: 0.3, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-1 pb-4 pl-3">
+                        <div className="flex flex-col gap-1 pb-4 ps-3">
                           {SERVICES.map((s) => {
                             const Icon = SERVICE_ICONS[s.icon];
                             return (
                               <Link
                                 key={s.label}
                                 href={s.href}
-                                className="flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-[15px] font-medium text-slate-soft transition-colors hover:bg-ivory hover:text-navy"
+                                className="flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-white/5 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                               >
-                                <Icon aria-hidden className="h-4 w-4 text-gold-700" />
+                                <Icon aria-hidden strokeWidth={1.5} className="h-4 w-4 text-gold-500" />
                                 {s.label}
                               </Link>
                             );
@@ -269,7 +266,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="border-b border-sand/70 py-4 font-display text-[24px] text-navy"
+                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     {item.label}
                   </Link>
@@ -277,7 +274,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-8">
-                <Button href="/contact" size="lg" className="w-full">
+                <Button href="/contact" variant="outlineLight" size="lg" className="w-full">
                   Book a Consultation
                 </Button>
               </div>

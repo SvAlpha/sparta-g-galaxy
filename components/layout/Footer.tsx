@@ -1,6 +1,7 @@
 import { Camera, Link2, Mail, MapPin, Phone, X } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Logo from '@/components/layout/Logo';
+import DubaiClock from '@/components/layout/DubaiClock';
 import { NAV_ITEMS, LEGAL_LINKS } from '@/content/navigation';
 import { SERVICES, CONTACT, SOCIALS } from '@/content/homepage';
 
@@ -10,8 +11,14 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="geometric-pattern border-t border-gold-500/25 bg-navy-950 text-ivory">
-      <Container className="pb-10 pt-16 sm:pt-20">
+    <footer className="navy-grain geometric-pattern relative isolate overflow-hidden border-t border-gold-500/25 bg-navy-950 text-ivory">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-16 start-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[clamp(6rem,20vw,17rem)] font-medium leading-none text-ivory/[0.03]"
+      >
+        Sparta G
+      </span>
+      <Container className="relative z-10 pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
@@ -88,6 +95,19 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
+            <div className="mt-7">
+              <DubaiClock />
+              <div
+                role="img"
+                aria-label="Map placeholder for Business Bay, Dubai"
+                className="footer-map-grid mt-4 flex aspect-[16/9] flex-col items-center justify-center gap-2 border border-gold-500/20 text-center"
+              >
+                <MapPin aria-hidden strokeWidth={1.4} className="h-5 w-5 text-gold-200" />
+                <span className="text-[10px] font-semibold uppercase tracking-eyebrow text-secondary">
+                  Business Bay, Dubai
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 

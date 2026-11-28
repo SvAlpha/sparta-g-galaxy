@@ -93,6 +93,14 @@
     background-image: linear-gradient(90deg, transparent, rgb(201 162 75 / 0.75), transparent);
   }
 
+  .footer-map-grid {
+    background-color: var(--color-navy-900);
+    background-image:
+      linear-gradient(to right, rgb(201 162 75 / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(201 162 75 / 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
   .hero-arch {
     border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
   }

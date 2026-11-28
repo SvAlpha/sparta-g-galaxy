@@ -15,9 +15,9 @@ type ButtonProps = {
 
 const VARIANTS = {
   primary: 'border border-gold-500 bg-gold-500 text-navy-950 hover:border-gold-200 hover:bg-gold-200',
-  outline: 'border border-gold-700 text-gold-700 hover:bg-gold-700 hover:text-ivory',
+  outline: 'border border-gold-700 text-gold-700 hover:bg-gold-700 hover:text-dark-foreground',
   ghost: 'text-ink hover:bg-navy-950/[0.05]',
-  outlineLight: 'border border-gold-500 text-ivory hover:bg-gold-500/10',
+  outlineLight: 'border border-gold-500 text-dark-foreground hover:bg-gold-500/10',
   outlineGold: 'border border-gold-500 text-gold-200 hover:bg-gold-500/10',
 };
 

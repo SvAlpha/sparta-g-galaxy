@@ -11,10 +11,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="navy-grain geometric-pattern relative isolate overflow-hidden border-t border-gold-500/25 bg-navy-950 text-ivory">
+    <footer className="navy-grain geometric-pattern relative isolate overflow-hidden border-t border-gold-500/25 bg-navy-950 text-dark-foreground">
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-16 start-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[clamp(6rem,20vw,17rem)] font-medium leading-none text-ivory/[0.03]"
+        className="pointer-events-none absolute bottom-16 start-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[clamp(6rem,20vw,17rem)] font-medium leading-none text-dark-foreground/[0.03]"
       >
         Sparta G
       </span>

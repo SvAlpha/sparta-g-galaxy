@@ -35,12 +35,12 @@ export default function Testimonials() {
                 <span aria-hidden className="font-display text-4xl leading-none text-gold-200">
                   &ldquo;
                 </span>
-                <blockquote className="mt-4 flex-1 font-display text-xl leading-snug text-ivory">
+                <blockquote className="mt-4 flex-1 font-display text-xl leading-snug text-dark-foreground">
                   {testimonial.quote}
                 </blockquote>
                 <div aria-hidden className="hairline-gradient mt-7 h-px w-full opacity-70" />
                 <figcaption className="mt-5">
-                  <span className="block text-sm font-medium text-ivory">{testimonial.name}</span>
+                  <span className="block text-sm font-medium text-dark-foreground">{testimonial.name}</span>
                   <span className="mt-1 block text-xs font-medium text-gold-200">
                     {testimonial.role}
                   </span>

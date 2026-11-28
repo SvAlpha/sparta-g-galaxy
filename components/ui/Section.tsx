@@ -11,9 +11,9 @@ type SectionProps = {
 };
 
 const TONES = {
-  ivory: 'bg-ivory text-slate',
-  white: 'bg-white text-slate',
-  navy: 'navy-grain bg-navy text-ivory',
+  ivory: 'bg-ivory text-ink',
+  white: 'bg-white text-ink',
+  navy: 'navy-grain bg-navy-950 text-dark-foreground',
 };
 
 export default function Section({ id, tone = 'ivory', className, ariaLabel, pattern = false, children }: SectionProps) {

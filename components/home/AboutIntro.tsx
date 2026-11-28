@@ -39,14 +39,14 @@ export default function AboutIntro() {
 
           <div className="lg:col-span-7 lg:border-s lg:border-gold-500/25 lg:ps-16">
             <Reveal delay={0.1}>
-              <p className="text-lg leading-8 text-ink sm:text-xl sm:leading-9">
+              <p className="text-lg leading-8 text-light-body sm:text-xl sm:leading-9">
                 Sparta G Consultancy is a Dubai-based business setup consultancy. We guide founders,
                 corporate groups and international companies through every step of establishing
                 operations in the UAE — and we handle the filings in between.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg sm:leading-8">
+              <p className="mt-6 text-base leading-relaxed text-light-body sm:text-lg sm:leading-8">
                 From the first conversation, we map the jurisdiction, structure and compliance steps
                 that fit your trade — free zone, mainland or offshore — and carry your file through
                 license issuance, corporate banking, visas and PRO services.

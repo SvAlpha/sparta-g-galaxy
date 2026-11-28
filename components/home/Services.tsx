@@ -28,7 +28,7 @@ const SERVICE_ICONS: Record<ServiceItem['icon'], LucideIcon> = {
 
 export default function Services() {
   return (
-    <Section tone="ivory" id="services" ariaLabel="Services">
+    <Section tone="white" id="services" ariaLabel="Services">
       <Container>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -63,7 +63,7 @@ export default function Services() {
                     <h3 className="mt-8 font-display text-2xl font-medium leading-tight text-navy-950">
                       {service.label}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{service.short}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-light-body">{service.short}</p>
                     <Link
                       href={service.href}
                       className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-gold-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700"

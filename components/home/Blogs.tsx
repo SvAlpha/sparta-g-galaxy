@@ -56,7 +56,7 @@ export default async function Blogs() {
                   <h3 className="mt-4 font-display text-[23px] font-semibold leading-snug text-navy-950 decoration-gold-500/60 underline-offset-[6px] group-hover:underline">
                     <Link href={`/blogs/${post.slug}`} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700">{post.title}</Link>
                   </h3>
-                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-light-body">{post.excerpt}</p>
                   <div className="mt-7 flex items-center justify-between">
                     <span className="text-[11px] uppercase tracking-[0.14em] text-muted">
                       {post.readTime} read

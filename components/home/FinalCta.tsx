@@ -9,14 +9,15 @@ import { CONTACT } from '@/content/homepage';
 export default function FinalCta() {
   return (
     <Section tone="navy" className="relative overflow-hidden" ariaLabel="Book a consultation">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-gold-500/[0.05]" />
       <div aria-hidden className="pointer-events-none absolute inset-4 rounded-card border border-gold-500/25 lg:inset-6" />
-      <Container className="relative">
+      <Container className="relative z-10">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <Eyebrow tone="dark" center>
               Book a consultation
             </Eyebrow>
-            <h2 className="mt-7 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.01em] text-ivory sm:text-6xl">
+            <h2 className="mt-7 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.01em] text-dark-foreground sm:text-6xl">
               Ready to take the <em className="italic text-gold-200">first</em> step?
             </h2>
             <div aria-hidden className="hairline-gradient mx-auto mt-6 h-px w-16" />

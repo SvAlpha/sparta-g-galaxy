@@ -22,7 +22,7 @@ export default function Logo({ light = false, className }: { light?: boolean; cl
         <span
           className={clsx(
             'font-display text-[21px] font-semibold tracking-[0.06em]',
-            light ? 'text-ivory' : 'text-navy',
+            light ? 'text-dark-foreground' : 'text-navy',
           )}
         >
           SPARTA G

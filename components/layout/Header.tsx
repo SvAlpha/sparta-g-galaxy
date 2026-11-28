@@ -98,7 +98,7 @@ export default function Header() {
       className={clsx(
         'relative inline-flex min-h-11 items-center py-2 text-[14px] font-medium leading-none tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
         'nav-underline after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-full after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
-        'text-ivory/90 hover:text-gold-200',
+        'text-dark-foreground/90 hover:text-gold-200',
       )}
     >
       {item.label}
@@ -111,7 +111,7 @@ export default function Header() {
         'fixed inset-x-0 top-0 z-50 h-20 transition-colors duration-300',
         !scrolled && !menuOpen
           ? 'bg-transparent'
-          : 'border-b border-gold-500/25 bg-navy-950/95 text-ivory shadow-sm shadow-black/10 backdrop-blur-xl',
+          : 'border-b border-gold-500/25 bg-navy-950/95 text-dark-foreground shadow-sm shadow-black/10 backdrop-blur-xl',
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ivory/10">
@@ -139,7 +139,7 @@ export default function Header() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 py-2 text-[14px] font-medium leading-none tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                className="inline-flex min-h-11 items-center gap-2 py-2 text-[14px] font-medium leading-none tracking-[0.01em] text-dark-foreground/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
               >
                 Services
                 <ChevronDown
@@ -169,7 +169,7 @@ export default function Header() {
                               >
                                 <Icon aria-hidden strokeWidth={1.5} className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold-500 transition-colors" />
                                 <span>
-                                  <span className="block text-sm font-semibold text-ivory">{s.label}</span>
+                                  <span className="block text-sm font-semibold text-dark-foreground">{s.label}</span>
                                   <span className="mt-0.5 block text-[13px] leading-snug text-secondary">{s.short}</span>
                                 </span>
                               </Link>
@@ -180,7 +180,7 @@ export default function Header() {
                       <div className="mt-2 flex items-center justify-between border-t border-white/10 px-4 py-3">
                         <Link
                           href="/services"
-                          className="min-h-11 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-200 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                          className="min-h-11 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-200 hover:text-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                         >
                           All services
                         </Link>
@@ -214,7 +214,7 @@ export default function Header() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
               className={clsx(
-                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-ivory transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 xl:hidden',
+                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-dark-foreground transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 xl:hidden',
               )}
             >
               {menuOpen ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
@@ -241,7 +241,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-dark-foreground transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     {item.label}
                   </Link>
@@ -253,7 +253,7 @@ export default function Header() {
                     type="button"
                     aria-expanded={mobileServicesOpen}
                     onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="flex min-h-14 w-full items-center justify-between py-4 text-start font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                    className="flex min-h-14 w-full items-center justify-between py-4 text-start font-display text-[24px] text-dark-foreground transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     Services
                     <ChevronDown
@@ -277,7 +277,7 @@ export default function Header() {
                               <li key={s.label}>
                                 <Link
                                   href={s.href}
-                                  className="flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-white/5 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                                  className="flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-white/5 hover:text-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                                 >
                                   <Icon aria-hidden strokeWidth={1.5} className="h-4 w-4 text-gold-500" />
                                   {s.label}
@@ -295,7 +295,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-ivory transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                    className="min-h-14 border-b border-white/10 py-4 font-display text-[24px] text-dark-foreground transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                   >
                     {item.label}
                   </Link>

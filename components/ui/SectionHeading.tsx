@@ -25,7 +25,7 @@ export default function SectionHeading({ eyebrow, title, lead, tone = 'light', a
       <h2
         className={clsx(
           'mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] sm:text-5xl',
-          tone === 'light' ? 'text-navy-950' : 'text-ivory',
+          tone === 'light' ? 'text-navy-950' : 'text-dark-foreground',
         )}
       >
         {title}
@@ -35,7 +35,7 @@ export default function SectionHeading({ eyebrow, title, lead, tone = 'light', a
         className={clsx('hairline-gradient mt-6 h-px w-16', align === 'center' && 'mx-auto')}
       />
       {lead && (
-        <p className={clsx('mt-5 text-base leading-relaxed sm:text-lg', tone === 'light' ? 'text-muted' : 'text-secondary')}>
+        <p className={clsx('mt-5 text-base leading-relaxed sm:text-lg', tone === 'light' ? 'text-light-body' : 'text-secondary')}>
           {lead}
         </p>
       )}

@@ -40,7 +40,7 @@ export default function Hero() {
         };
 
   return (
-    <section id="hero" aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
+    <section id="hero" aria-label="Introduction" className="relative isolate bg-navy-950 text-dark-foreground">
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <motion.div
           className="absolute inset-0 will-change-transform"
@@ -112,7 +112,7 @@ export default function Hero() {
         <motion.dl {...rise(0.85)} className="grid grid-cols-2 rounded-card border-t-2 border-gold-500 bg-white shadow-soft sm:grid-cols-4">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="flex min-h-24 flex-col justify-center px-5 py-4 sm:px-7 lg:px-9">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[11px]">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-light-body sm:text-[11px]">
                 {stat.label}
               </dt>
               <dd className="mt-1 font-display text-2xl font-semibold leading-none text-navy-950 sm:text-3xl">

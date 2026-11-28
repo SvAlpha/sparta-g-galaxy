@@ -40,7 +40,7 @@ export default function Packages() {
                   </Badge>
                 )}
 
-                <h3 className={clsx('font-display text-2xl font-semibold', p.featured ? 'text-ivory' : 'text-navy-950')}>
+                <h3 className={clsx('font-display text-2xl font-semibold', p.featured ? 'text-dark-foreground' : 'text-navy-950')}>
                   {p.name}
                 </h3>
                 <p className={clsx('mt-2 text-[13px] leading-snug', p.featured ? 'text-secondary' : 'text-muted')}>
@@ -71,7 +71,7 @@ export default function Packages() {
                         strokeWidth={1.5}
                         className={clsx('mt-0.5 h-4 w-4 shrink-0', p.featured ? 'text-gold-200' : 'text-gold-700')}
                       />
-                      <span className={clsx('text-[14px] leading-snug', p.featured ? 'text-ivory' : 'text-ink')}>
+                      <span className={clsx('text-[14px] leading-snug', p.featured ? 'text-dark-foreground' : 'text-ink')}>
                         {inc}
                       </span>
                     </li>

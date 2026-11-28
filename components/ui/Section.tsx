@@ -22,7 +22,7 @@ export default function Section({ id, tone = 'ivory', className, ariaLabel, patt
       id={id}
       aria-label={ariaLabel}
       className={clsx(
-        'scroll-mt-24 py-20 sm:py-24 lg:py-32',
+        'section-divider scroll-mt-24 py-18 sm:py-24 lg:py-28 xl:py-36',
         TONES[tone],
         pattern && 'geometric-pattern',
         className,

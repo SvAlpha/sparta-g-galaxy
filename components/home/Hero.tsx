@@ -40,10 +40,10 @@ export default function Hero() {
         };
 
   return (
-    <section id="hero" aria-label="Introduction" className="relative isolate bg-navy-950 text-dark-foreground">
+    <section id="hero" aria-label="Introduction" className="section-divider relative isolate bg-navy-950 text-dark-foreground">
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <motion.div
-          className="absolute inset-0 will-change-transform"
+          className="reduced-motion-visible absolute inset-0 will-change-transform"
           initial={reduce ? false : { scale: 1.06 }}
           animate={{ scale: 1 }}
           transition={{ duration: reduce ? 0 : 8, ease: 'linear' }}
@@ -63,10 +63,10 @@ export default function Hero() {
       <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[15]" />
       <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-20 opacity-[0.65]" />
       <Container className="relative z-30">
-        <div className="grid items-center gap-12 pb-20 pt-32 sm:gap-14 lg:min-h-[calc(100svh-80px)] lg:grid-cols-12 lg:gap-10 lg:py-32">
+        <div className="grid items-center gap-12 pb-18 pt-24 sm:gap-14 sm:pb-24 lg:min-h-[calc(100svh-80px)] lg:grid-cols-12 lg:gap-10 lg:py-32">
           {/* Copy */}
           <div className="hero-copy lg:col-span-6">
-            <motion.div {...rise(0.1)}>
+            <motion.div {...rise(0.1)} className="reduced-motion-visible">
               <Eyebrow tone="dark">{HERO.eyebrow}</Eyebrow>
             </motion.div>
 
@@ -74,7 +74,7 @@ export default function Hero() {
               {HERO.lines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
-                    className="block will-change-transform"
+                    className="reduced-motion-visible block will-change-transform"
                     initial={reduce ? false : { y: '115%' }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.6, delay: 0.15 + i * 0.13, ease: EASE }}
@@ -91,11 +91,11 @@ export default function Hero() {
               ))}
             </h1>
 
-            <motion.p {...rise(0.55)} className="mt-7 max-w-[520px] text-lg leading-7 text-secondary">
+            <motion.p {...rise(0.55)} className="reduced-motion-visible mt-7 max-w-[520px] text-lg leading-7 text-secondary">
               {HERO.body}
             </motion.p>
 
-            <motion.div {...rise(0.7)} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <motion.div {...rise(0.7)} className="reduced-motion-visible mt-9 flex flex-col gap-3 sm:flex-row">
               <Button href="/contact" size="lg" className="hero-primary-button !text-[15px] !font-medium !tracking-wide">
                 {HERO.primary}
                 <ArrowRight aria-hidden className="h-4 w-4" />
@@ -109,7 +109,7 @@ export default function Hero() {
         </div>
       </Container>
       <Container className="relative z-30 -mb-12">
-        <motion.dl {...rise(0.85)} className="grid grid-cols-2 rounded-card border-t-2 border-gold-500 bg-white shadow-soft sm:grid-cols-4">
+        <motion.dl {...rise(0.85)} className="reduced-motion-visible grid grid-cols-2 rounded-card border-t-2 border-gold-500 bg-white shadow-soft sm:grid-cols-4">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="flex min-h-24 flex-col justify-center px-5 py-4 sm:px-7 lg:px-9">
               <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-light-body sm:text-[11px]">

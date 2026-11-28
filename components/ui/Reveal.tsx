@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
 type RevealProps = {
@@ -11,20 +12,21 @@ type RevealProps = {
 };
 
 /** Single, consistent reveal primitive used across every section. */
-export default function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
+export default function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) {
   const reduce = useReducedMotion();
+  const revealClassName = clsx('reduced-motion-visible', className);
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return <div className={revealClassName}>{children}</div>;
   }
 
   return (
     <motion.div
-      className={className}
+      className={revealClassName}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

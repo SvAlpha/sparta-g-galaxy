@@ -93,6 +93,23 @@
     background-image: linear-gradient(90deg, transparent, rgb(201 162 75 / 0.75), transparent);
   }
 
+  .nav-underline::after {
+    transform-origin: left center;
+  }
+
+  [dir="rtl"] .nav-underline::after {
+    transform-origin: right center;
+  }
+
+  .scroll-progress-fill {
+    transform-origin: left center;
+    transition: transform 100ms linear;
+  }
+
+  [dir="rtl"] .scroll-progress-fill {
+    transform-origin: right center;
+  }
+
   .footer-map-grid {
     background-color: var(--color-navy-900);
     background-image:

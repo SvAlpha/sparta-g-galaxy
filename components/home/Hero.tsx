@@ -39,7 +39,7 @@ export default function Hero() {
         };
 
   return (
-    <section aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
+    <section id="hero" aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-950/95 to-navy-900/80" />
       <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[5]" />
       <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-10 opacity-[0.73]" />

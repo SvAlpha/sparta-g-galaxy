@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import StickyConsultation from '@/components/layout/StickyConsultation';
+import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -45,12 +47,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-btn focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-btn focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
         >
           Skip to content
         </a>
         <Header />
         <main id="main">{children}</main>
+        <StickyConsultation />
+        <WhatsAppButton />
         <Footer />
       </body>
     </html>

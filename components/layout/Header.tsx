@@ -30,10 +30,16 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false); // desktop dropdown
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -79,7 +85,7 @@ export default function Header() {
       aria-current={pathname === item.href ? 'page' : undefined}
       className={clsx(
         'relative inline-flex min-h-11 items-center py-2 text-[14px] font-medium leading-none tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
-        'after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
+        'nav-underline after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-full after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
         'text-ivory/90 hover:text-gold-200',
       )}
     >
@@ -96,7 +102,9 @@ export default function Header() {
           : 'border-b border-gold-500/25 bg-navy-950/95 text-ivory shadow-sm shadow-black/10 backdrop-blur-xl',
       )}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ivory/10">
+        <span ref={progressRef} className="scroll-progress-fill block h-full w-full scale-x-0 bg-gold-500" />
+      </div>
 
       <Container className="h-full">
         <div className="flex h-full items-center justify-between gap-6">

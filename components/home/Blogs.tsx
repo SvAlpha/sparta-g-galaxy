@@ -22,7 +22,11 @@ export default async function Blogs() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="From the journal"
-            title="Guides for moving to Dubai."
+            title={
+              <>
+                Guides for moving to <em className="italic text-gold-700">Dubai.</em>
+              </>
+            }
           />
           <Reveal delay={0.1}>
             <ArrowLink href="/blogs">All articles</ArrowLink>

@@ -10,7 +10,11 @@ export default function Process() {
       <Container>
         <SectionHeading
           eyebrow="How we work"
-          title="A process with clear ownership."
+          title={
+            <>
+              A process with clear <em className="italic text-gold-700">ownership.</em>
+            </>
+          }
           lead="You always know what is being prepared, what has been filed, and what comes next."
         />
 

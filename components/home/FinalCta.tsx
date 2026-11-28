@@ -17,7 +17,7 @@ export default function FinalCta() {
               Book a consultation
             </Eyebrow>
             <h2 className="mt-7 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.01em] text-ivory sm:text-6xl">
-              Ready to take the <em className="italic text-gold-200">first step</em>?
+              Ready to take the <em className="italic text-gold-200">first</em> step?
             </h2>
           </Reveal>
           <Reveal delay={0.12}>

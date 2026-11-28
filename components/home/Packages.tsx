@@ -11,11 +11,16 @@ import { PACKAGES, type Pack } from '@/content/homepage';
 
 export default function Packages() {
   return (
-    <Section tone="white" id="packages" ariaLabel="Business packages">
+    <Section tone="navy" id="packages" ariaLabel="Business packages">
       <Container>
         <SectionHeading
           eyebrow="Packages & pricing"
-          title="Four ways to establish in the UAE."
+          tone="dark"
+          title={
+            <>
+              <em className="italic text-gold-200">Four</em> ways to establish in the UAE.
+            </>
+          }
           lead="Clear scopes, fixed fees, and an enquiry path for every package."
         />
 
@@ -88,7 +93,7 @@ export default function Packages() {
         </div>
 
         <Reveal delay={0.2}>
-          <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-muted">
+          <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-secondary">
             All prices are in AED. Final scope and cost depend on jurisdiction, activities and visa
             requirements — your quotation is confirmed after consultation, before anything is filed.
           </p>

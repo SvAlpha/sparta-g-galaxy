@@ -10,7 +10,11 @@ export default function WhyChooseUs() {
       <Container>
         <SectionHeading
           eyebrow="Why Sparta G"
-          title="Advice that comes before the paperwork."
+          title={
+            <>
+              Advice that comes before the <em className="italic text-gold-700">paperwork.</em>
+            </>
+          }
           lead="Four commitments that shape how we work — and why clients stay with us after the license is issued."
         />
 

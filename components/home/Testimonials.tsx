@@ -18,7 +18,16 @@ export default function Testimonials() {
   return (
     <Section tone="navy" ariaLabel="Client testimonials">
       <Container>
-        <SectionHeading align="center" eyebrow="In their words" tone="dark" title="What clients tell us." />
+        <SectionHeading
+          align="center"
+          eyebrow="In their words"
+          tone="dark"
+          title={
+            <>
+              What <em className="italic text-gold-200">clients</em> tell us.
+            </>
+          }
+        />
 
         <div className="mt-14 border-y border-ivory/15 py-6">
           <p className="text-center text-[10px] font-semibold uppercase tracking-eyebrow text-gold-200">

@@ -19,7 +19,11 @@ export default function AboutIntro() {
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="About Sparta G"
-              title="A clearer path to doing business in the UAE."
+              title={
+                <>
+                  A <em className="italic text-gold-700">clearer</em> path to doing business in the UAE.
+                </>
+              }
             />
             <Reveal delay={0.15}>
               <dl className="mt-12 border-t border-gold-500/40">

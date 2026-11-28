@@ -52,6 +52,7 @@ export default function Hero() {
             alt=""
             fill
             fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="hero-background-image object-cover"
           />
@@ -59,12 +60,11 @@ export default function Hero() {
       </div>
       <div aria-hidden className="hero-background-overlay pointer-events-none absolute inset-0 z-10" />
       <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[15]" />
-      <div aria-hidden className="hero-gold-glow pointer-events-none absolute z-20" />
       <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-20 opacity-[0.65]" />
       <Container className="relative z-30">
         <div className="grid items-center gap-12 pb-20 pt-32 sm:gap-14 lg:min-h-[calc(100svh-80px)] lg:grid-cols-12 lg:gap-10 lg:py-32">
           {/* Copy */}
-          <div className="lg:col-span-6">
+          <div className="hero-copy lg:col-span-6">
             <motion.div {...rise(0.1)}>
               <Eyebrow tone="dark">{HERO.eyebrow}</Eyebrow>
             </motion.div>

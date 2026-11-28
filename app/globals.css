@@ -136,6 +136,79 @@
     transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
   }
 
+  .sticky-consultation-position {
+    inset-block-end: calc(10rem + env(safe-area-inset-bottom));
+    inset-inline-end: 1.25rem;
+    position: fixed;
+    z-index: 40;
+  }
+
+  .sticky-consultation-button {
+    align-items: center;
+    background-image: linear-gradient(135deg, var(--color-hero-gold-start), var(--color-hero-gold-end));
+    border: 1px solid var(--color-gold-700);
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+    color: var(--color-navy-950);
+    display: flex;
+    height: 3rem;
+    justify-content: center;
+    overflow: hidden;
+    transition: width 300ms ease, padding-inline 300ms ease;
+    width: 3rem;
+  }
+
+  .sticky-consultation-button:focus-visible {
+    outline: 2px solid var(--color-navy-950);
+    outline-offset: 3px;
+  }
+
+  .sticky-consultation-label {
+    display: none;
+  }
+
+  .whatsapp-button-position {
+    inset-block-end: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .sticky-consultation-position {
+      inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    .whatsapp-button-position {
+      inset-block-end: calc(1.25rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (min-width: 768px) and (hover: hover) {
+    .sticky-consultation-button {
+      justify-content: flex-start;
+      padding-inline: 0.75rem;
+    }
+
+    .sticky-consultation-button:hover,
+    .sticky-consultation-button:focus-visible {
+      width: 13.5rem;
+    }
+
+    .sticky-consultation-label {
+      display: block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-width 300ms ease, opacity 200ms ease, margin-inline-start 300ms ease;
+      white-space: nowrap;
+    }
+
+    .sticky-consultation-button:hover .sticky-consultation-label,
+    .sticky-consultation-button:focus-visible .sticky-consultation-label {
+      margin-inline-start: 0.625rem;
+      max-width: 11rem;
+      opacity: 1;
+    }
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .service-card:hover {
       transform: translateY(-3px);
@@ -146,6 +219,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .service-card {
+      transition: none;
+    }
+
+    .sticky-consultation-button,
+    .sticky-consultation-label {
       transition: none;
     }
   }

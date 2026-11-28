@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import Button from '@/components/ui/Button';
+import { CalendarDays } from 'lucide-react';
+import Link from 'next/link';
 
 export default function StickyConsultation() {
   const [visible, setVisible] = useState(false);
@@ -12,10 +13,33 @@ export default function StickyConsultation() {
     const hero = document.getElementById('hero');
     if (!hero) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setVisible(!entry.isIntersecting);
+    const endingSections = [
+      document.querySelector<HTMLElement>('main section[aria-label="Book a consultation"]'),
+      document.querySelector<HTMLElement>('footer'),
+    ].filter((section): section is HTMLElement => section !== null);
+    let heroVisible = hero.getBoundingClientRect().bottom > 0;
+    const visibleEndings = new Set<Element>(
+      endingSections.filter((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top < window.innerHeight && bounds.bottom > 0;
+      }),
+    );
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === hero) {
+          heroVisible = entry.isIntersecting;
+        } else if (entry.isIntersecting) {
+          visibleEndings.add(entry.target);
+        } else {
+          visibleEndings.delete(entry.target);
+        }
+      }
+
+      setVisible(!heroVisible && visibleEndings.size === 0);
     });
     observer.observe(hero);
+    endingSections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
@@ -28,11 +52,18 @@ export default function StickyConsultation() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: 24 }}
           transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-gold-500/40 bg-navy-950 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3"
+          className="sticky-consultation-position"
         >
-          <Button href="/contact" className="mx-auto w-full max-w-sm">
-            Book a Consultation
-          </Button>
+          <Link
+            href="/contact"
+            aria-label="Book a Consultation"
+            className="sticky-consultation-button"
+          >
+            <CalendarDays aria-hidden className="h-5 w-5 shrink-0" strokeWidth={1.6} />
+            <span aria-hidden className="sticky-consultation-label">
+              Book a Consultation
+            </span>
+          </Link>
         </motion.aside>
       )}
     </AnimatePresence>

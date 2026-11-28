@@ -19,14 +19,14 @@ export default function SectionHeading({ eyebrow, title, lead, tone = 'light', a
       </Eyebrow>
       <h2
         className={clsx(
-          'mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] sm:text-5xl',
-          tone === 'light' ? 'text-navy' : 'text-ivory',
+          'mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.01em] sm:text-5xl',
+          tone === 'light' ? 'text-navy-950' : 'text-ivory',
         )}
       >
         {title}
       </h2>
       {lead && (
-        <p className={clsx('mt-5 text-base leading-relaxed sm:text-lg', tone === 'light' ? 'text-slate-soft' : 'text-ivory/70')}>
+        <p className={clsx('mt-5 text-base leading-relaxed sm:text-lg', tone === 'light' ? 'text-muted' : 'text-secondary')}>
           {lead}
         </p>
       )}

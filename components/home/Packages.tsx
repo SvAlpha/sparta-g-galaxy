@@ -74,7 +74,7 @@ export default function Packages() {
                 <div className="mt-9">
                   <Button
                     href="/contact"
-                    variant={p.featured ? 'gold' : 'outline'}
+                    variant={p.featured ? 'primary' : 'outline'}
                     className="w-full"
                   >
                     Enquire — {p.name}

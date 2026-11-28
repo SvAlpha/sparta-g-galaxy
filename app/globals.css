@@ -1,38 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", serif;
-  --font-body: "Manrope", sans-serif;
+  --color-navy-950: #0B1626;
+  --color-navy-900: #12233A;
+  --color-navy-800: #12233A;
+  --color-navy: #0B1626;
+  --color-gold-500: #C9A24B;
+  --color-gold-200: #E8D9AE;
+  --color-gold-700: #8A6A1F;
+  --color-gold: #C9A24B;
+  --color-gold-600: #B38F37;
+  --color-ivory: #F8F5EE;
+  --color-ink: #1A1F2B;
+  --color-muted: #5B6475;
+  --color-secondary: #B9C0CE;
+  --color-slate: #1A1F2B;
+  --color-slate-soft: #5B6475;
+  --color-sand: #E6E0D4;
+  --color-sand-deep: #D7CEBE;
+  --color-white: #FFFFFF;
 
-  --color-ivory: #F5F2EB;
-  --color-sand: #E8E1D5;
-  --color-sand-deep: #DED5C4;
-  --color-navy: #172437;
-  --color-navy-800: #1E2E45;
-  --color-navy-900: #101A2B;
-  --color-gold: #C4A477;
-  --color-gold-600: #B38F5E;
-  --color-gold-700: #96733F;
-  --color-slate: #333B43;
-  --color-slate-soft: #5C646D;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-inter), Arial, sans-serif;
 
-  --spacing-container: 1240px;
-  --radius-card: 12px;
-  --radius-btn: 10px;
+  --spacing-container: 1200px;
+  --radius-card: 4px;
+  --radius-btn: 4px;
+  --shadow-soft: 0 8px 24px rgb(11 22 38 / 8%);
 }
 
 @layer base {
-  body {
-    @apply bg-ivory font-body text-slate antialiased;
+  html {
+    scroll-behavior: smooth;
   }
-  
-  /* Scroll behavior */
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    @apply bg-ivory font-body text-ink antialiased;
+  }
+
+  ::selection {
+    color: var(--color-navy-950);
+    background: var(--color-gold-200);
+  }
 }
 
-/* Custom utilities for the design tokens */
 @layer utilities {
-  .text-display { @apply font-display; }
-  .tracking-eyebrow { letter-spacing: 0.18em; }
+  .text-display {
+    @apply font-display;
+  }
+
+  .tracking-eyebrow {
+    letter-spacing: 0.18em;
+  }
+
+  .geometric-pattern {
+    background-image: url("/geometric-pattern.svg");
+    background-repeat: repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -5,43 +5,54 @@ import type { ReactNode } from 'react';
 type ButtonProps = {
   href?: string;
   external?: boolean;
-  variant?: 'gold' | 'navy' | 'outline' | 'outlineLight';
+  variant?: 'primary' | 'outline' | 'ghost' | 'outlineLight';
   size?: 'md' | 'lg';
   className?: string;
   children: ReactNode;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
 };
 
 const VARIANTS = {
-  gold: 'bg-gold text-navy hover:bg-gold-600',
-  navy: 'bg-navy text-ivory hover:bg-navy-800',
-  outline: 'border border-navy/30 text-navy hover:border-navy hover:bg-navy/[0.04]',
-  outlineLight: 'border border-white/40 text-ivory hover:border-white hover:bg-white/[0.06]',
+  primary: 'border border-gold-500 bg-gold-500 text-navy-950 hover:border-gold-200 hover:bg-gold-200',
+  outline: 'border border-gold-700 text-gold-700 hover:bg-gold-700 hover:text-ivory',
+  ghost: 'text-ink hover:bg-navy-950/[0.05]',
+  outlineLight: 'border border-gold-500 text-ivory hover:bg-gold-500/10',
 };
 
-export default function Button({ href, external, variant = 'gold', size = 'md', className, children }: ButtonProps) {
+export default function Button({
+  href,
+  external,
+  variant = 'primary',
+  size = 'md',
+  className,
+  children,
+  type = 'button',
+  disabled = false,
+}: ButtonProps) {
   const classes = clsx(
-    'inline-flex items-center justify-center gap-2.5 rounded-btn font-body text-[14px] font-semibold tracking-[0.02em] transition-colors duration-200 motion-reduce:transition-none',
-    size === 'lg' ? 'h-[54px] px-8' : 'h-12 px-6',
+    'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-btn border font-body text-sm font-semibold tracking-[0.02em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700 focus-visible:ring-offset-2 motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50',
+    size === 'lg' ? 'h-14 px-8' : 'h-11 px-6',
     VARIANTS[variant],
     className,
   );
 
   if (href && external) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+      <a href={href} className={classes} target="_blank" rel="noopener noreferrer" aria-disabled={disabled}>
         {children}
       </a>
     );
   }
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} aria-disabled={disabled}>
         {children}
       </Link>
     );
   }
   return (
-    <button type="button" className={classes}>
+    <button type={type} className={classes} disabled={disabled}>
       {children}
     </button>
   );

@@ -146,7 +146,7 @@
   }
 
   .service-card {
-    transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
   }
 
   .sticky-consultation-position {
@@ -222,11 +222,30 @@
     }
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
     .service-card:hover {
-      transform: translateY(-3px);
+      background-color: var(--color-navy-950);
       border-color: var(--color-gold-500);
-      box-shadow: 0 10px 24px rgb(11 22 38 / 8%);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover .service-card-number,
+    .service-card:hover .service-card-title,
+    .service-card:hover .service-card-description,
+    .service-card:hover .service-card-link,
+    .service-card:hover .service-card-icon svg {
+      color: var(--color-dark-foreground);
+    }
+
+    .service-card:hover .service-card-number,
+    .service-card:hover .service-card-link,
+    .service-card:hover .service-card-icon svg {
+      color: var(--color-gold-200);
+    }
+
+    .service-card:hover .service-card-icon {
+      background-color: color-mix(in srgb, var(--color-gold-500) 12%, transparent);
     }
   }
 

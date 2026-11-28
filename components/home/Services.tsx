@@ -53,20 +53,24 @@ export default function Services() {
             return (
               <li key={service.label} className="h-full">
                 <Reveal delay={index * 0.06} className="h-full">
-                  <Card tone="accent" className="service-card flex h-full min-h-60 flex-col p-6 sm:p-7">
+                  <Card tone="light" className="service-card flex h-full min-h-60 flex-col border-t-2 border-t-gold-500 p-6 sm:p-7">
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-sm tabular-nums text-gold-700">
+                      <span className="service-card-number font-display text-sm tabular-nums text-gold-700">
                         0{index + 1}
                       </span>
-                      <Icon aria-hidden strokeWidth={1.5} className="h-5 w-5 text-gold-700" />
+                      <span className="service-card-icon grid h-12 w-12 place-items-center rounded-card bg-gold-500/10">
+                        <Icon aria-hidden strokeWidth={1.5} className="h-7 w-7 text-gold-700" />
+                      </span>
                     </div>
-                    <h3 className="mt-8 font-display text-2xl font-medium leading-tight text-navy-950">
+                    <h3 className="service-card-title mt-7 font-display text-2xl font-medium leading-tight text-navy-950">
                       {service.label}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-light-body">{service.short}</p>
+                    <p className="service-card-description mt-2 text-sm leading-relaxed text-light-body">
+                      {service.short}
+                    </p>
                     <Link
                       href={service.href}
-                      className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-gold-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700"
+                      className="service-card-link mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-gold-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700"
                     >
                       Learn more
                       <ArrowRight aria-hidden className="h-4 w-4 rtl:rotate-180" />

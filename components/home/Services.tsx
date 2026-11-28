@@ -28,20 +28,19 @@ const SERVICE_ICONS: Record<ServiceItem['icon'], LucideIcon> = {
 
 export default function Services() {
   return (
-    <Section tone="navy" id="services" ariaLabel="Services">
+    <Section tone="ivory" id="services" ariaLabel="Services">
       <Container>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="What we do"
-            tone="dark"
             title={
               <>
-                Six services, <em className="italic text-gold-200">one</em> accountable team.
+                Six services, <em className="italic text-gold-700">one</em> accountable team.
               </>
             }
           />
           <Reveal delay={0.1}>
-            <ArrowLink href="/services" tone="light">
+            <ArrowLink href="/services">
               All services
             </ArrowLink>
           </Reveal>

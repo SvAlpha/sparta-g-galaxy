@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Banknote, Building2, ChevronDown, Compass, FileCheck2, Globe, Landmark, Menu, X } from 'lucide-react';
 import clsx from 'clsx';
 import Container from '@/components/ui/Container';
@@ -30,6 +30,7 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false); // desktop dropdown
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -102,7 +103,7 @@ export default function Header() {
           <Logo light />
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-6 xl:gap-7 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex xl:gap-7">
             {navLink(NAV_ITEMS[0])}
             {navLink(NAV_ITEMS[1])}
 
@@ -131,10 +132,10 @@ export default function Header() {
                 {servicesOpen && (
                   <div className="absolute start-1/2 top-full w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 pt-4">
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={reduce ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.22, ease: EASE }}
+                      exit={reduce ? undefined : { opacity: 0, y: 6 }}
+                      transition={{ duration: reduce ? 0 : 0.22, ease: EASE }}
                       className="overflow-hidden rounded-card border border-gold-500/25 bg-navy-900 p-2 shadow-soft"
                     >
                       <ul className="grid gap-1 sm:grid-cols-2">
@@ -159,7 +160,7 @@ export default function Header() {
                       <div className="mt-2 flex items-center justify-between border-t border-white/10 px-4 py-3">
                         <Link
                           href="/services"
-                          className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-700 hover:text-navy"
+                          className="min-h-11 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-200 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
                         >
                           All services
                         </Link>
@@ -186,7 +187,7 @@ export default function Header() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
               className={clsx(
-                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-ivory transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 lg:hidden',
+                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-ivory transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 xl:hidden',
               )}
             >
               {menuOpen ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
@@ -201,11 +202,11 @@ export default function Header() {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
+            initial={reduce ? false : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="overflow-hidden border-b border-gold-500/25 bg-navy-950 lg:hidden"
+            exit={reduce ? undefined : { height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.35, ease: EASE }}
+            className="overflow-hidden border-b border-gold-500/25 bg-navy-950 xl:hidden"
           >
             <Container className="pb-10 pt-6">
               <nav aria-label="Mobile" className="flex flex-col">
@@ -235,29 +236,30 @@ export default function Header() {
                   </button>
                   <AnimatePresence initial={false}>
                     {mobileServicesOpen && (
-                      <motion.ul
-                        initial={{ height: 0, opacity: 0 }}
+                      <motion.div
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: EASE }}
+                        exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-1 pb-4 ps-3">
+                        <ul className="flex flex-col gap-1 pb-4 ps-3">
                           {SERVICES.map((s) => {
                             const Icon = SERVICE_ICONS[s.icon];
                             return (
-                              <Link
-                                key={s.label}
-                                href={s.href}
-                                className="flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-white/5 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
-                              >
-                                <Icon aria-hidden strokeWidth={1.5} className="h-4 w-4 text-gold-500" />
-                                {s.label}
-                              </Link>
+                              <li key={s.label}>
+                                <Link
+                                  href={s.href}
+                                  className="flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium text-secondary transition-colors hover:bg-white/5 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                                >
+                                  <Icon aria-hidden strokeWidth={1.5} className="h-4 w-4 text-gold-500" />
+                                  {s.label}
+                                </Link>
+                              </li>
                             );
                           })}
-                        </div>
-                      </motion.ul>
+                        </ul>
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>

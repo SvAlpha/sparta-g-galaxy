@@ -15,8 +15,8 @@ export default function ArrowLink({
     <Link
       href={href}
       className={clsx(
-        'group inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em]',
-        tone === 'dark' ? 'text-navy hover:text-gold-700' : 'text-gold hover:text-ivory',
+        'group inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-700',
+        tone === 'dark' ? 'text-navy-950 hover:text-gold-700' : 'text-gold-200 hover:text-ivory',
       )}
     >
       {children}

@@ -29,7 +29,7 @@ export default function Hero() {
       : {
           initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.9, delay, ease: EASE },
+          transition: { duration: 0.55, delay, ease: EASE },
         };
 
   return (
@@ -51,7 +51,7 @@ export default function Hero() {
                     className="block will-change-transform"
                     initial={reduce ? false : { y: '115%' }}
                     animate={{ y: 0 }}
-                    transition={{ duration: 1.05, delay: 0.15 + i * 0.13, ease: EASE }}
+                    transition={{ duration: 0.6, delay: 0.15 + i * 0.13, ease: EASE }}
                   >
                     {i === HERO.lines.length - 1 ? (
                       <>
@@ -94,13 +94,13 @@ export default function Hero() {
 
           {/* Imagery — split composition */}
           <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-[520px] lg:ml-auto lg:max-w-none">
+            <div className="relative mx-auto max-w-[520px] lg:ms-auto lg:max-w-none">
               <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-gold-500/40 lg:aspect-auto lg:h-[560px] xl:h-[620px]">
                 <motion.div
                   className="absolute inset-0"
                   initial={reduce ? false : { scale: 1.07 }}
                   animate={{ scale: 1 }}
-                  transition={{ duration: 2.4, ease: 'easeOut' }}
+                  transition={{ duration: 1.2, ease: 'easeOut' }}
                 >
                   <Image
                     src={HERO.image}

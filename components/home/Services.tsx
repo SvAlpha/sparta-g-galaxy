@@ -4,6 +4,7 @@ import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import ArrowLink from '@/components/ui/ArrowLink';
+import Card from '@/components/ui/Card';
 import { SERVICES, type ServiceItem } from '@/content/homepage';
 
 const ICONS = {
@@ -38,20 +39,21 @@ export default function Services() {
             const Icon = ICONS[s.icon];
             return (
               <Reveal key={s.label} delay={i * 0.06} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-sand bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:bg-ivory/50 hover:shadow-refined motion-reduce:hover:translate-y-0 sm:p-9">
-                  <span aria-hidden className="absolute right-7 top-7 font-display text-[15px] italic text-sand-deep transition-colors duration-300 group-hover:text-gold">
+                <Card tone="accent" className="group relative flex h-full flex-col overflow-hidden p-8 hover:-translate-y-1 hover:border-gold-500/70 hover:bg-ivory/50 hover:shadow-soft motion-reduce:hover:translate-y-0 sm:p-9">
+                  <span aria-hidden className="absolute end-7 top-7 font-display text-[15px] italic text-sand-deep transition-colors duration-300 group-hover:text-gold-700">
                     0{i + 1}
                   </span>
                   <Icon
                     aria-hidden
-                    className="h-7 w-7 text-navy transition-colors duration-300 group-hover:text-gold-700"
+                    strokeWidth={1.5}
+                    className="h-7 w-7 text-gold-700 transition-colors duration-300"
                   />
-                  <h3 className="mt-7 font-display text-[26px] font-medium leading-tight text-navy">{s.label}</h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-soft">{s.description}</p>
+                  <h3 className="mt-7 font-display text-[26px] font-semibold leading-tight text-navy-950">{s.label}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.description}</p>
                   <div className="mt-8">
                     <ArrowLink href={s.href}>Learn more</ArrowLink>
                   </div>
-                </article>
+                </Card>
               </Reveal>
             );
           })}

@@ -30,7 +30,7 @@ export default function Logo({ light = false, className }: { light?: boolean; cl
         <span
           className={clsx(
             'mt-1.5 text-[9px] font-semibold uppercase tracking-[0.34em]',
-            light ? 'text-ivory/60' : 'text-slate-soft',
+            light ? 'text-secondary' : 'text-slate-soft',
           )}
         >
           Consultancy · UAE

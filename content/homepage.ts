@@ -215,7 +215,7 @@ export const BLOG_FALLBACKS: BlogPost[] = [
     category: 'Guides',
     publishedAt: '2025-01-14',
     readTime: '6 min',
-    image: 'https://picsum.photos/seed/sparta-uae-jurisdiction/960/640',
+    image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=85',
     imageAlt: 'Dubai city skyline at dusk',
   },
   {
@@ -226,7 +226,7 @@ export const BLOG_FALLBACKS: BlogPost[] = [
     category: 'Banking',
     publishedAt: '2025-01-02',
     readTime: '5 min',
-    image: 'https://picsum.photos/seed/sparta-dubai-banking/960/640',
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85',
     imageAlt: 'Modern Dubai financial district architecture',
   },
   {
@@ -237,7 +237,7 @@ export const BLOG_FALLBACKS: BlogPost[] = [
     category: 'Compliance',
     publishedAt: '2024-12-18',
     readTime: '4 min',
-    image: 'https://picsum.photos/seed/sparta-pro-services/960/640',
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
     imageAlt: 'Business meeting in a Dubai office',
   },
 ];

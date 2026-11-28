@@ -9,19 +9,19 @@ import { CONTACT } from '@/content/homepage';
 export default function FinalCta() {
   return (
     <Section tone="navy" className="relative overflow-hidden" ariaLabel="Book a consultation">
-      <div aria-hidden className="pointer-events-none absolute inset-4 rounded-card border border-white/10 lg:inset-6" />
+      <div aria-hidden className="pointer-events-none absolute inset-4 rounded-card border border-gold-500/25 lg:inset-6" />
       <Container className="relative">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <Eyebrow tone="dark" center>
               Book a consultation
             </Eyebrow>
-            <h2 className="mt-7 font-display text-5xl font-medium leading-[1.04] tracking-[-0.01em] text-ivory sm:text-6xl">
-              Ready to take the <em className="italic text-gold">first step</em>?
+            <h2 className="mt-7 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.01em] text-ivory sm:text-6xl">
+              Ready to take the <em className="italic text-gold-200">first step</em>?
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ivory/70">
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary">
               A conversation, not a commitment. Leave with a clear picture of jurisdictions,
               structure, costs and timelines for your business.
             </p>
@@ -36,9 +36,9 @@ export default function FinalCta() {
                 {CONTACT.phone}
               </Button>
             </div>
-            <p className="mt-8 text-[13px] text-ivory/45">
+            <p className="mt-8 text-[13px] text-secondary">
               Prefer email?{' '}
-              <a href={`mailto:${CONTACT.email}`} className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+              <a href={`mailto:${CONTACT.email}`} className="text-gold-200 underline decoration-gold-200/40 underline-offset-4 hover:decoration-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                 {CONTACT.email}
               </a>
             </p>

@@ -22,27 +22,27 @@ export default function AboutIntro() {
               title="A clearer path to doing business in the UAE."
             />
             <Reveal delay={0.15}>
-              <dl className="mt-12 border-t border-sand-deep">
+              <dl className="mt-12 border-t border-gold-500/40">
                 {GLANCE.map((row) => (
-                  <div key={row.term} className="flex items-baseline justify-between gap-6 border-b border-sand-deep py-4">
-                    <dt className="text-[11px] font-semibold uppercase tracking-eyebrow text-slate-soft">{row.term}</dt>
-                    <dd className="text-right text-[14px] font-medium text-navy">{row.detail}</dd>
+                  <div key={row.term} className="flex items-baseline justify-between gap-6 border-b border-gold-500/25 py-4">
+                    <dt className="text-[11px] font-semibold uppercase tracking-eyebrow text-muted">{row.term}</dt>
+                    <dd className="text-end text-[14px] font-medium text-navy-950">{row.detail}</dd>
                   </div>
                 ))}
               </dl>
             </Reveal>
           </div>
 
-          <div className="lg:col-span-7 lg:border-l lg:border-sand lg:pl-16">
+          <div className="lg:col-span-7 lg:border-s lg:border-gold-500/25 lg:ps-16">
             <Reveal delay={0.1}>
-              <p className="text-lg leading-8 text-slate sm:text-xl sm:leading-9">
+              <p className="text-lg leading-8 text-ink sm:text-xl sm:leading-9">
                 Sparta G Consultancy is a Dubai-based business setup consultancy. We guide founders,
                 corporate groups and international companies through every step of establishing
                 operations in the UAE — and we handle the filings in between.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-6 text-base leading-relaxed text-slate-soft sm:text-lg sm:leading-8">
+              <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg sm:leading-8">
                 From the first conversation, we map the jurisdiction, structure and compliance steps
                 that fit your trade — free zone, mainland or offshore — and carry your file through
                 license issuance, corporate banking, visas and PRO services.

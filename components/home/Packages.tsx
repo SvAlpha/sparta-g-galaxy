@@ -5,6 +5,8 @@ import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Badge from '@/components/ui/Badge';
 import { PACKAGES, type Pack } from '@/content/homepage';
 
 export default function Packages() {
@@ -20,37 +22,36 @@ export default function Packages() {
         <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {PACKAGES.map((p: Pack, i) => (
             <Reveal key={p.name} delay={i * 0.07} className="h-full">
-              <article
+              <Card
+                tone={p.featured ? 'dark' : 'accent'}
                 className={clsx(
-                  'group relative flex h-full flex-col rounded-card border p-8 transition-all duration-300',
-                  p.featured
-                    ? 'border-navy bg-navy text-ivory'
-                    : 'border-sand bg-white hover:-translate-y-1 hover:border-gold/70 hover:shadow-refined motion-reduce:hover:translate-y-0',
+                  'group relative flex h-full flex-col p-7 sm:p-8',
+                  !p.featured && 'hover:-translate-y-1 hover:border-gold-500/70 hover:shadow-soft motion-reduce:hover:translate-y-0',
                 )}
               >
                 {p.featured && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-gold px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-navy">
+                  <Badge tone="dark" className="absolute -top-3 start-7 px-3.5">
                     Recommended
-                  </span>
+                  </Badge>
                 )}
 
-                <h3 className={clsx('font-display text-2xl font-medium', p.featured ? 'text-ivory' : 'text-navy')}>
+                <h3 className={clsx('font-display text-2xl font-semibold', p.featured ? 'text-ivory' : 'text-navy-950')}>
                   {p.name}
                 </h3>
-                <p className={clsx('mt-2 text-[13px] leading-snug', p.featured ? 'text-ivory/60' : 'text-slate-soft')}>
+                <p className={clsx('mt-2 text-[13px] leading-snug', p.featured ? 'text-secondary' : 'text-muted')}>
                   {p.tagline}
                 </p>
 
-                <div className="mt-7 border-t pt-7" style={{ borderColor: p.featured ? 'rgba(245,242,235,0.15)' : '#E8E1D5' }}>
+                <div className={clsx('mt-7 border-t pt-7', p.featured ? 'border-white/15' : 'border-gold-500/25')}>
                   <div className="flex items-baseline gap-2">
-                    <span className={clsx('font-display text-[34px] font-medium', p.featured ? 'text-gold' : 'text-navy')}>
+                    <span className={clsx('font-display text-[34px] font-semibold', p.featured ? 'text-gold-200' : 'text-navy-950')}>
                       AED {p.priceAED}
                     </span>
                   </div>
                   <span
                     className={clsx(
                       'mt-1 block text-[11px] uppercase tracking-[0.14em]',
-                      p.featured ? 'text-ivory/50' : 'text-slate-soft',
+                      p.featured ? 'text-secondary' : 'text-muted',
                     )}
                   >
                     {p.priceNote}
@@ -62,9 +63,10 @@ export default function Packages() {
                     <li key={inc} className="flex items-start gap-3">
                       <Check
                         aria-hidden
-                        className={clsx('mt-0.5 h-4 w-4 shrink-0', p.featured ? 'text-gold' : 'text-gold-700')}
+                        strokeWidth={1.5}
+                        className={clsx('mt-0.5 h-4 w-4 shrink-0', p.featured ? 'text-gold-200' : 'text-gold-700')}
                       />
-                      <span className={clsx('text-[14px] leading-snug', p.featured ? 'text-ivory/80' : 'text-slate')}>
+                      <span className={clsx('text-[14px] leading-snug', p.featured ? 'text-ivory' : 'text-ink')}>
                         {inc}
                       </span>
                     </li>
@@ -80,13 +82,13 @@ export default function Packages() {
                     Enquire — {p.name}
                   </Button>
                 </div>
-              </article>
+              </Card>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={0.2}>
-          <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-slate-soft">
+          <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-muted">
             All prices are in AED. Final scope and cost depend on jurisdiction, activities and visa
             requirements — your quotation is confirmed after consultation, before anything is filed.
           </p>

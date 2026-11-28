@@ -67,15 +67,16 @@ export default function AboutIntro() {
                 className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[50%] border border-gold-500/60"
               />
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-[50%] bg-navy-950">
-                <Image
-                  src="/images/about-burj-al-arab-placeholder.svg"
-                  alt="Illustrated placeholder of Burj Al Arab architecture"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  className="object-cover brightness-0 invert opacity-30"
-                />
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy-950/30" />
-              </div>
+  <Image
+    src="/images/about-burj-al-arab.webp"
+    alt="Burj Al Arab seen from the Madinat Jumeirah waterways, Dubai"
+    fill
+    sizes="(max-width: 1024px) 90vw, 40vw"
+    className="object-cover"
+    style={{ objectPosition: '55% center' }}
+  />
+  <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy-950/15" />
+</div>
             </div>
           </div>
         </div>

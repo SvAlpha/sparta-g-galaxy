@@ -41,6 +41,7 @@ export default function Hero() {
   return (
     <section aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-950/95 to-navy-900/80" />
+      <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[5]" />
       <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-10 opacity-[0.73]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-b from-transparent to-ivory" />
       <Container className="relative z-20">
@@ -91,13 +92,14 @@ export default function Hero() {
           <div className="lg:col-span-5 lg:col-start-8">
             <div className="relative isolate mx-auto w-full max-w-[430px] lg:ms-auto lg:me-8">
               <div aria-hidden className="absolute inset-[12%] -z-10 rounded-full bg-gold-500/[0.08] blur-[70px]" />
-              <div aria-hidden className="absolute -inset-2 z-0 translate-x-4 translate-y-4 rounded-[4px] border border-gold-500/55" />
-              <div className="hero-image-fade relative z-10 aspect-[4/5] overflow-hidden">
+              <div aria-hidden className="hero-arch absolute -inset-2 z-0 translate-x-4 translate-y-4 border border-gold-500/55" />
+              <div className="hero-arch hero-image-fade relative z-10 aspect-[4/5] overflow-hidden">
                 <motion.div
                   className="absolute inset-0"
-                  initial={reduce ? false : { scale: 1.07 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 1.2, ease: 'easeOut' }}
+                  initial={reduce ? false : { scale: 1.05, clipPath: 'inset(12% 0 0 0)' }}
+                  whileInView={{ scale: 1, clipPath: 'inset(0% 0 0 0)' }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: reduce ? 0 : 1.35, ease: 'easeOut' }}
                 >
                   <Image
                     src={HERO.image}

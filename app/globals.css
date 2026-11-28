@@ -60,6 +60,22 @@
     background-repeat: repeat;
   }
 
+  .navy-grain {
+    background-image: url("/grain.svg");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .navy-grain.geometric-pattern {
+    background-image: url("/geometric-pattern.svg"), url("/grain.svg");
+    background-repeat: repeat, repeat;
+    background-size: 120px 120px, 180px 180px;
+  }
+
+  .hero-arch {
+    border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+  }
+
   .hero-image-fade {
     -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, rgb(0 0 0 / 0.92) 73%, transparent 100%);
     mask-image: radial-gradient(ellipse at center, #000 58%, rgb(0 0 0 / 0.92) 73%, transparent 100%);

@@ -128,7 +128,7 @@
   .hero-background-overlay {
     background-color: rgb(11 22 38 / 0.12);
     background-image:
-      linear-gradient(180deg, transparent 76%, rgb(248 245 238 / 0.98) 100%),
+      linear-gradient(180deg, rgb(11 22 38 / 0.55) 0%, transparent 18%, transparent 76%, rgb(248 245 238 / 0.98) 100%),
       linear-gradient(90deg, rgb(11 22 38 / 0.83) 0%, rgb(11 22 38 / 0.55) 48%, rgb(11 22 38 / 0.02) 100%);
   }
 
@@ -136,26 +136,6 @@
     .hero-background-image {
       object-position: var(--hero-mobile-object-position);
     }
-  }
-
-  .hero-copy {
-    isolation: isolate;
-    position: relative;
-  }
-
-  .hero-copy::before {
-    background: rgb(11 22 38 / 0.66);
-    content: "";
-    filter: blur(20px);
-    inset: -1.5rem;
-    pointer-events: none;
-    position: absolute;
-    z-index: 0;
-  }
-
-  .hero-copy > * {
-    position: relative;
-    z-index: 1;
   }
 
   .hero-primary-button {

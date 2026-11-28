@@ -20,10 +20,11 @@ const HERO = {
 };
 
 const HERO_STATS = [
-  { value: 'XX+', label: 'Years of experience' },
-  { value: 'XXX+', label: 'Companies established' },
-  { value: 'XX+', label: 'Licenses handled' },
-  { value: 'XX+', label: 'Client countries' },
+  // sample numbers
+  { value: '10+', label: 'Years of experience' },
+  { value: '500+', label: 'Companies established' },
+  { value: '40+', label: 'Licenses handled' },
+  { value: '25+', label: 'Client countries' },
 ];
 
 export default function Hero() {

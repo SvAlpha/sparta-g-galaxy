@@ -123,7 +123,7 @@ export default function Header() {
           <Logo light />
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden h-full items-center gap-7 xl:flex">
+          <nav aria-label="Primary" className="hidden h-full items-center gap-8 xl:flex">
             {navLink(NAV_ITEMS[0])}
             {navLink(NAV_ITEMS[1])}
 
@@ -139,7 +139,7 @@ export default function Header() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-1.5 py-2 text-[14px] font-medium leading-none tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                className="inline-flex min-h-11 items-center gap-2 py-2 text-[14px] font-medium leading-none tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
               >
                 Services
                 <ChevronDown

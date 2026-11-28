@@ -1,8 +1,9 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import usePrefersReducedMotion from './usePrefersReducedMotion';
 
 type RevealProps = {
   children: ReactNode;
@@ -13,7 +14,7 @@ type RevealProps = {
 
 /** Single, consistent reveal primitive used across every section. */
 export default function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const revealClassName = clsx('reduced-motion-visible', className);
 
   if (reduce) {

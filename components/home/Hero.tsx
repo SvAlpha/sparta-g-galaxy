@@ -1,11 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import Eyebrow from '@/components/ui/Eyebrow';
+import usePrefersReducedMotion from '@/components/ui/usePrefersReducedMotion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -28,7 +29,7 @@ const HERO_STATS = [
 ];
 
 export default function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const rise = (delay: number) =>
     reduce

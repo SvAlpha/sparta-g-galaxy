@@ -16,9 +16,15 @@ const HERO = {
   body: 'Sparta G guides founders, groups and international companies through establishing a business in the UAE — jurisdiction, structure, licensing and banking, handled by one team from first call to issued license.',
   primary: 'Book a Consultation',
   secondary: 'Explore Our Services',
-  anchors: ['Company formation', 'Corporate banking', 'PRO services'],
   image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85',
 };
+
+const HERO_STATS = [
+  { value: 'XX+', label: 'Years of experience' },
+  { value: 'XXX+', label: 'Companies established' },
+  { value: 'XX+', label: 'Licenses handled' },
+  { value: 'XX+', label: 'Client countries' },
+];
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -33,18 +39,19 @@ export default function Hero() {
         };
 
   return (
-    <section aria-label="Introduction" className="relative isolate overflow-hidden bg-navy-950 text-ivory">
-      <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0" />
+    <section aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-950/95 to-navy-900/80" />
-      <Container className="relative">
-        <div className="grid items-center gap-12 pb-16 pt-28 sm:gap-14 sm:pb-20 lg:min-h-[calc(100svh-92px)] lg:grid-cols-12 lg:gap-10 lg:py-20">
+      <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-10 opacity-[0.73]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-b from-transparent to-ivory" />
+      <Container className="relative z-20">
+        <div className="grid items-center gap-12 pb-20 pt-32 sm:gap-14 lg:min-h-[calc(100svh-80px)] lg:grid-cols-12 lg:gap-10 lg:py-32">
           {/* Copy */}
           <div className="lg:col-span-6">
             <motion.div {...rise(0.1)}>
               <Eyebrow tone="dark">{HERO.eyebrow}</Eyebrow>
             </motion.div>
 
-            <h1 className="mt-8 font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[72px]">
+            <h1 className="mt-8 font-display text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-[1.1] tracking-[-0.01em]">
               {HERO.lines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
@@ -65,37 +72,27 @@ export default function Hero() {
               ))}
             </h1>
 
-            <motion.p {...rise(0.55)} className="mt-7 max-w-xl text-base leading-7 text-secondary sm:text-[17px]">
+            <motion.p {...rise(0.55)} className="mt-7 max-w-[520px] text-lg leading-7 text-secondary">
               {HERO.body}
             </motion.p>
 
             <motion.div {...rise(0.7)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact" size="lg">
+              <Button href="/contact" size="lg" className="hero-primary-button !text-[15px] !font-medium !tracking-wide">
                 {HERO.primary}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Button>
-              <Button href="/services" variant="outlineLight" size="lg">
+              <Button href="/services" variant="outlineLight" size="lg" className="!text-[15px] !font-medium !tracking-wide">
                 {HERO.secondary}
               </Button>
             </motion.div>
 
-            <motion.ul
-              {...rise(0.85)}
-              className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-secondary"
-            >
-              {HERO.anchors.map((a, i) => (
-                <li key={a} className="flex items-center gap-3">
-                  {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-gold/70" />}
-                  {a}
-                </li>
-              ))}
-            </motion.ul>
           </div>
 
-          {/* Imagery — split composition */}
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-[520px] lg:ms-auto lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-gold-500/40 lg:aspect-auto lg:h-[560px] xl:h-[620px]">
+          <div className="lg:col-span-5 lg:col-start-8">
+            <div className="relative isolate mx-auto w-full max-w-[430px] lg:ms-auto lg:me-8">
+              <div aria-hidden className="absolute inset-[12%] -z-10 rounded-full bg-gold-500/[0.08] blur-[70px]" />
+              <div aria-hidden className="absolute -inset-2 z-0 translate-x-4 translate-y-4 rounded-[4px] border border-gold-500/55" />
+              <div className="hero-image-fade relative z-10 aspect-[4/5] overflow-hidden">
                 <motion.div
                   className="absolute inset-0"
                   initial={reduce ? false : { scale: 1.07 }}
@@ -108,19 +105,28 @@ export default function Hero() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority
-                    className="object-cover"
+                    className="object-cover grayscale-[20%]"
                   />
                 </motion.div>
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/55 via-navy-950/10 to-transparent" />
-                <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[4px] border border-gold-200/50" />
-              </div>
-              <div className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-secondary">
-                <span>Dubai, United Arab Emirates</span>
-                <span aria-hidden className="h-px w-12 bg-gold-500/70" />
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy-950/45" />
               </div>
             </div>
           </div>
         </div>
+      </Container>
+      <Container className="relative z-30 -mb-12">
+        <motion.dl {...rise(0.85)} className="grid grid-cols-2 rounded-card border-t-2 border-gold-500 bg-white shadow-soft sm:grid-cols-4">
+          {HERO_STATS.map((stat) => (
+            <div key={stat.label} className="flex min-h-24 flex-col justify-center px-5 py-4 sm:px-7 lg:px-9">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[11px]">
+                {stat.label}
+              </dt>
+              <dd className="mt-1 font-display text-2xl font-semibold leading-none text-navy-950 sm:text-3xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
       </Container>
     </section>
   );

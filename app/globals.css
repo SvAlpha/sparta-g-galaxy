@@ -6,6 +6,8 @@
   --color-navy-800: #12233A;
   --color-navy: #0B1626;
   --color-gold-500: #C9A24B;
+  --color-hero-gold-start: #D4B25E;
+  --color-hero-gold-end: #B8923F;
   --color-gold-200: #E8D9AE;
   --color-gold-700: #8A6A1F;
   --color-gold: #C9A24B;
@@ -57,10 +59,32 @@
     background-image: url("/geometric-pattern.svg");
     background-repeat: repeat;
   }
+
+  .hero-image-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, rgb(0 0 0 / 0.92) 73%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 58%, rgb(0 0 0 / 0.92) 73%, transparent 100%);
+  }
+
+  .hero-primary-button {
+    border-color: var(--color-hero-gold-end);
+    background-image: linear-gradient(135deg, var(--color-hero-gold-start), var(--color-hero-gold-end));
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .hero-primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgb(11 22 38 / 20%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-primary-button,
+  .hero-primary-button:hover {
+    transform: none;
+    transition: none;
   }
 }

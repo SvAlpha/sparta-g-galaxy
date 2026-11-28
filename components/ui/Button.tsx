@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 type ButtonProps = {
   href?: string;
   external?: boolean;
-  variant?: 'primary' | 'outline' | 'ghost' | 'outlineLight';
+  variant?: 'primary' | 'outline' | 'ghost' | 'outlineLight' | 'outlineGold';
   size?: 'md' | 'lg';
   className?: string;
   children: ReactNode;
@@ -18,6 +18,7 @@ const VARIANTS = {
   outline: 'border border-gold-700 text-gold-700 hover:bg-gold-700 hover:text-ivory',
   ghost: 'text-ink hover:bg-navy-950/[0.05]',
   outlineLight: 'border border-gold-500 text-ivory hover:bg-gold-500/10',
+  outlineGold: 'border border-gold-500 text-gold-200 hover:bg-gold-500/10',
 };
 
 export default function Button({

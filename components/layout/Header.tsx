@@ -78,7 +78,7 @@ export default function Header() {
       href={item.href}
       aria-current={pathname === item.href ? 'page' : undefined}
       className={clsx(
-        'relative min-h-11 py-2 text-sm font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
+        'relative inline-flex min-h-11 items-center py-2 text-[14px] font-medium leading-none tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
         'after:absolute after:-bottom-0.5 after:start-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
         'text-ivory/90 hover:text-gold-200',
       )}
@@ -90,20 +90,20 @@ export default function Header() {
   return (
     <header
       className={clsx(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        'fixed inset-x-0 top-0 z-50 h-20 transition-colors duration-300',
         !scrolled && !menuOpen
           ? 'bg-transparent'
           : 'border-b border-gold-500/25 bg-navy-950/95 text-ivory shadow-sm shadow-black/10 backdrop-blur-xl',
       )}
     >
-      <div aria-hidden className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
 
-      <Container>
-        <div className="flex h-[84px] items-center justify-between gap-6 lg:h-[92px]">
+      <Container className="h-full">
+        <div className="flex h-full items-center justify-between gap-6">
           <Logo light />
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex xl:gap-7">
+          <nav aria-label="Primary" className="hidden h-full items-center gap-7 xl:flex">
             {navLink(NAV_ITEMS[0])}
             {navLink(NAV_ITEMS[1])}
 
@@ -119,12 +119,12 @@ export default function Header() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-medium tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
+                className="inline-flex min-h-11 items-center gap-1.5 py-2 text-[14px] font-medium leading-none tracking-[0.01em] text-ivory/90 transition-colors duration-200 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200"
               >
                 Services
                 <ChevronDown
                   aria-hidden
-                  className={clsx('h-3.5 w-3.5 transition-transform duration-200', servicesOpen && 'rotate-180')}
+                  className={clsx('h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none', servicesOpen && 'rotate-180')}
                 />
               </button>
 
@@ -176,7 +176,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button href="/contact" variant="outlineLight" className="hidden !px-5 sm:inline-flex">
+            <Button href="/contact" variant="outlineGold" className="hidden !px-5 !text-[15px] !font-medium !tracking-wide sm:inline-flex">
               Book a Consultation
             </Button>
 
@@ -276,7 +276,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-8">
-                <Button href="/contact" variant="outlineLight" size="lg" className="w-full">
+                <Button href="/contact" variant="outlineGold" size="lg" className="w-full !text-[15px] !font-medium !tracking-wide">
                   Book a Consultation
                 </Button>
               </div>

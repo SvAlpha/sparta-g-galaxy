@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" fill="none">
+  <title>Burj Al Arab architectural placeholder</title>
+  <desc>A minimal sail-shaped architectural illustration for the About section.</desc>
+  <path
+    fill="currentColor"
+    d="M470 120c158 85 239 274 213 462-10 73-36 142-72 205-20 35-31 93-31 174H266c25-98 59-174 107-239 56-75 87-165 91-265 4-124 0-245 6-337Z"
+  />
+  <path
+    stroke="currentColor"
+    stroke-width="8"
+    d="M470 120c158 85 239 274 213 462-10 73-36 142-72 205-20 35-31 93-31 174M266 961c25-98 59-174 107-239 56-75 87-165 91-265 4-124 0-245 6-337"
+  />
+  <path stroke="currentColor" stroke-width="5" d="M270 970h508M330 1040h388M387 1110h275M561 224v737M610 310v651M470 420h173M456 554h198M419 690h220M365 826h253" />
+  <path stroke="currentColor" stroke-opacity=".5" stroke-width="3" d="M112 963h190m421 0h150M155 1034h144m429 0h112M185 1104h140m397 0h90" />
+</svg>

@@ -16,7 +16,7 @@ const HERO = {
   body: 'Sparta G guides founders, groups and international companies through establishing a business in the UAE — jurisdiction, structure, licensing and banking, handled by one team from first call to issued license.',
   primary: 'Book a Consultation',
   secondary: 'Explore Our Services',
-  image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85',
+  image: '/images/hero-dubai.webp',
 };
 
 const HERO_STATS = [
@@ -40,11 +40,28 @@ export default function Hero() {
 
   return (
     <section id="hero" aria-label="Introduction" className="relative isolate bg-navy-950 text-ivory">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-950/95 to-navy-900/80" />
-      <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[5]" />
-      <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-10 opacity-[0.73]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-b from-transparent to-ivory" />
-      <Container className="relative z-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          className="absolute inset-0 will-change-transform"
+          initial={reduce ? false : { scale: 1.06 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: reduce ? 0 : 8, ease: 'linear' }}
+        >
+          <Image
+            src={HERO.image}
+            alt=""
+            fill
+            fetchPriority="high"
+            sizes="100vw"
+            className="hero-background-image object-cover"
+          />
+        </motion.div>
+      </div>
+      <div aria-hidden className="hero-background-overlay pointer-events-none absolute inset-0 z-10" />
+      <div aria-hidden className="navy-grain pointer-events-none absolute inset-0 z-[15]" />
+      <div aria-hidden className="hero-gold-glow pointer-events-none absolute z-20" />
+      <div aria-hidden className="geometric-pattern pointer-events-none absolute inset-0 z-20 opacity-[0.65]" />
+      <Container className="relative z-30">
         <div className="grid items-center gap-12 pb-20 pt-32 sm:gap-14 lg:min-h-[calc(100svh-80px)] lg:grid-cols-12 lg:gap-10 lg:py-32">
           {/* Copy */}
           <div className="lg:col-span-6">
@@ -87,32 +104,6 @@ export default function Hero() {
               </Button>
             </motion.div>
 
-          </div>
-
-          <div className="lg:col-span-5 lg:col-start-8">
-            <div className="relative isolate mx-auto w-full max-w-[430px] lg:ms-auto lg:me-8">
-              <div aria-hidden className="absolute inset-[12%] -z-10 rounded-full bg-gold-500/[0.08] blur-[70px]" />
-              <div aria-hidden className="hero-arch absolute -inset-2 z-0 translate-x-4 translate-y-4 border border-gold-500/55" />
-              <div className="hero-arch hero-image-fade relative z-10 aspect-[4/5] overflow-hidden">
-                <motion.div
-                  className="absolute inset-0"
-                  initial={reduce ? false : { scale: 1.05, clipPath: 'inset(12% 0 0 0)' }}
-                  whileInView={{ scale: 1, clipPath: 'inset(0% 0 0 0)' }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: reduce ? 0 : 1.35, ease: 'easeOut' }}
-                >
-                  <Image
-                    src={HERO.image}
-                    alt="Modern Dubai business district architecture"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    priority
-                    className="object-cover grayscale-[20%]"
-                  />
-                </motion.div>
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy-950/45" />
-              </div>
-            </div>
           </div>
         </div>
       </Container>

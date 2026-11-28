@@ -27,6 +27,7 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroPassed, setHeroPassed] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false); // desktop dropdown
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -43,6 +44,17 @@ export default function Header() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setHeroPassed(!entry.isIntersecting);
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   // Close menus on navigation
@@ -184,7 +196,14 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button href="/contact" variant="outlineGold" className="hidden !px-5 !text-[15px] !font-medium !tracking-wide sm:inline-flex">
+            <Button
+              href="/contact"
+              variant="outlineGold"
+              className={clsx(
+                'hidden !px-5 !text-[15px] !font-medium !tracking-wide',
+                heroPassed ? 'sm:hidden' : 'sm:inline-flex',
+              )}
+            >
               Book a Consultation
             </Button>
 

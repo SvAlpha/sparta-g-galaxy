@@ -28,7 +28,7 @@ export default function StickyConsultation() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: 24 }}
           transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-gold-500/40 bg-navy-950 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-gold-500/40 bg-navy-950 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3"
         >
           <Button href="/contact" className="mx-auto w-full max-w-sm">
             Book a Consultation

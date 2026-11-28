@@ -19,6 +19,7 @@ export default function FinalCta() {
             <h2 className="mt-7 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.01em] text-ivory sm:text-6xl">
               Ready to take the <em className="italic text-gold-200">first</em> step?
             </h2>
+            <div aria-hidden className="hairline-gradient mx-auto mt-6 h-px w-16" />
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary">

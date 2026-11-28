@@ -103,7 +103,7 @@ export default function Header() {
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ivory/10">
-        <span ref={progressRef} className="scroll-progress-fill block h-full w-full scale-x-0 bg-gold-500" />
+        <span ref={progressRef} className="scroll-progress-fill block h-full w-full bg-gold-500" />
       </div>
 
       <Container className="h-full">

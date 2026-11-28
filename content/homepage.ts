@@ -170,28 +170,31 @@ export const PROCESS = [
 export const PROCESS_SCOPE_NOTE =
   'Sparta G prepares, files and follows up your applications. Final approvals and issuance rest with the relevant UAE government departments and free zone authorities, and timelines depend on those entities.';
 
-/**
- * PRODUCTION: replace with the genuine, verified testimonials
- * currently published on spartagconsultancy.com.
- */
+// Sample testimonials: replace with verified client details before publishing.
 export const TESTIMONIALS = [
   {
     quote:
       'Sparta G walked our group from the first meeting to a licensed Dubai entity in weeks. One point of contact, zero surprises.',
-    name: 'Group Director',
-    detail: 'Regional HQ, DIFC',
+    name: 'Nadia M.',
+    role: 'Group Director',
+    company: 'Regional headquarters',
+    country: 'United Arab Emirates',
   },
   {
     quote:
       'Their team identified the right free zone for our activity and handled every government step. We finally understood the process.',
-    name: 'Founder & CEO',
-    detail: 'Technology company, Dubai',
+    name: 'Omar K.',
+    role: 'Founder & CEO',
+    company: 'Technology company',
+    country: 'United Arab Emirates',
   },
   {
     quote:
       'Visas, Emirates ID, banking — after the license, Sparta G kept working until everything was in place.',
-    name: 'Managing Partner',
-    detail: 'Professional services firm',
+    name: 'Daniel R.',
+    role: 'Managing Partner',
+    company: 'Professional services firm',
+    country: 'United Arab Emirates',
   },
 ];
 

@@ -5,8 +5,6 @@ import Reveal from '@/components/ui/Reveal';
 import CountUp from '@/components/ui/CountUp';
 import { PACKAGES, PROCESS, SERVICES, TESTIMONIALS } from '@/content/homepage';
 
-const SERVICE_AREAS = ['Free zone authorities', 'Mainland licensing', 'Offshore centres', 'Corporate banking'];
-
 const TRUST_STATS = [
   { value: SERVICES.length, label: 'Service lines' },
   { value: PACKAGES.length, label: 'Package options' },
@@ -27,41 +25,27 @@ export default function Testimonials() {
               What <em className="italic text-gold-200">clients</em> tell us.
             </>
           }
+          lead="Clear guidance and continued support, from first meeting to launch."
         />
 
-        <div className="mt-14 border-y border-ivory/15 py-6">
-          <p className="text-center text-[10px] font-semibold uppercase tracking-eyebrow text-gold-200">
-            Areas of practice
-          </p>
-          <ul
-            aria-label="Illustrative service categories, not partner logos"
-            className="mt-5 grid grid-cols-2 gap-5 text-center sm:grid-cols-4 sm:gap-8"
-          >
-            {SERVICE_AREAS.map((area) => (
-              <li key={area} className="font-display text-lg font-medium text-secondary/80 sm:text-xl">
-                {area}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-center text-xs text-secondary/70">
-            Service-area placeholders; these are not partner logos.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="mt-14 grid items-stretch gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {TESTIMONIALS.map((testimonial, i) => (
             <Reveal key={testimonial.name} delay={i * 0.08}>
-              <figure className="flex h-full flex-col border-t border-gold-500/45 pt-6">
-                <span aria-hidden className="font-display text-5xl leading-[0.7] text-gold-200">
+              <figure className="flex h-full flex-col rounded-card border border-ivory/15 bg-navy-900 p-6 sm:p-7">
+                <span aria-hidden className="font-display text-4xl leading-none text-gold-200">
                   &ldquo;
                 </span>
-                <blockquote className="mt-5 flex-1 font-display text-[21px] leading-snug text-ivory">
+                <blockquote className="mt-4 flex-1 font-display text-xl leading-snug text-ivory">
                   {testimonial.quote}
                 </blockquote>
-                <figcaption className="mt-7 border-t border-ivory/15 pt-5">
+                <div aria-hidden className="hairline-gradient mt-7 h-px w-full opacity-70" />
+                <figcaption className="mt-5">
                   <span className="block text-sm font-medium text-ivory">{testimonial.name}</span>
-                  <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] text-secondary">
-                    {testimonial.detail}
+                  <span className="mt-1 block text-xs font-medium text-gold-200">
+                    {testimonial.role}
+                  </span>
+                  <span className="mt-2 block text-xs leading-relaxed text-secondary">
+                    {testimonial.company} <span aria-hidden>·</span> {testimonial.country}
                   </span>
                 </figcaption>
               </figure>

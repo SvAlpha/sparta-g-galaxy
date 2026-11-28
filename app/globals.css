@@ -132,6 +132,24 @@
       linear-gradient(90deg, rgb(11 22 38 / 0.83) 0%, rgb(11 22 38 / 0.55) 48%, rgb(11 22 38 / 0.02) 100%);
   }
 
+  .service-card {
+    transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-gold-500);
+      box-shadow: 0 10px 24px rgb(11 22 38 / 8%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card {
+      transition: none;
+    }
+  }
+
   @media (max-width: 767px) {
     .hero-background-image {
       object-position: var(--hero-mobile-object-position);

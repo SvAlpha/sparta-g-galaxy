@@ -23,11 +23,19 @@ Next.js (App Router), TypeScript (TSX), Tailwind CSS. Follow the existing struct
 - Use next/image with alt text and sizes. Keep server components as server components; add "use client" only where needed.
 - Strict TypeScript, no `any`.
 - AA contrast. Never put gold-500 text on ivory.
-
 ## Content rules
-- Do not rewrite, shorten or "improve" existing text unless I ask.
-- Do not change business logic, routes, API calls or data fetching unless I ask.
+- Old-site copy is in /content/old-site/*.md. When I ask you to build or redo a specific page, you may rewrite its copy for clarity, quality and SEO. Outside that page, do not rewrite, shorten or improve existing text.
+- Use only facts that appear in the source. Never invent prices, stats, awards, licenses, client names or testimonials.
+- Mark every price, stat, offer and legal or licensing claim with a comment: CONFIRM WITH CLIENT.
+- Ignore template filler and anything from the shtheme/advisol demo site.
 - Sample copy must be believable and marked as sample in a comment.
+- Keep page copy in typed data files under /data, not hardcoded in components.
+
+## Routes and SEO
+- Routes are being redesigned to short clean URLs: /services/free-zone, /services/mainland, /services/offshore, /services/bank-account, /services/pro-services, /about, /faq, /blog, /blog/[slug], /careers, /contact. Add 301 redirects from the old WordPress URLs in next.config.
+- Otherwise do not change business logic, API calls or data fetching unless I ask.
+- Every page: unique title and meta description, one H1, correct heading order, canonical URL, Open Graph.
+- Add JSON-LD where relevant (Organization, Service, FAQPage, Article, BreadcrumbList), plus sitemap.ts and robots.ts.
 
 ## How to work (saves my limited credit)
 - Do only what I ask. Edit only the files I name or that are clearly required.

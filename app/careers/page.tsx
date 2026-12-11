@@ -80,7 +80,12 @@ export default function CareersPage() {
               eyebrow={CAREERS_PAGE_CONTENT.openingsEyebrow}
               tone="dark"
               align="center"
-              title={<>{CAREERS_PAGE_CONTENT.openingsTitle}</>}
+              title={
+                <>
+                  {CAREERS_PAGE_CONTENT.openingsTitleBefore}{' '}
+                  <em className="italic text-gold-200">{CAREERS_PAGE_CONTENT.openingsTitleAccent}</em>
+                </>
+              }
               lead={CAREERS_PAGE_CONTENT.openingsBody}
             />
             <Button

@@ -25,7 +25,8 @@ export const CAREERS_PAGE_CONTENT = {
     },
   ],
   openingsEyebrow: 'Current opportunities',
-  openingsTitle: 'No open roles right now',
+  openingsTitleBefore: 'No open roles right',
+  openingsTitleAccent: 'now',
   openingsBody: 'There are no open positions at this time. You are welcome to send your CV for future consideration.',
   emailLabel: 'Send your CV',
 } as const;

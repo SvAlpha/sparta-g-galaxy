@@ -5,7 +5,7 @@ export const PACKAGE_PAGE_CONTENT = {
   sectionEyebrow: 'Packages',
   sectionSubtitle: 'Package scope can be discussed in relation to your plans and intended activity.',
   quoteLabel: 'Contact us for a quote',
-  inclusionsEyebrow: 'Across the packages',
+  inclusionsEyebrow: 'What every package includes',
   inclusionsTitleBefore: 'A conversation shaped around',
   inclusionsTitleAccent: 'your plans.',
   inclusions: [

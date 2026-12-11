@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import StickyConsultation from '@/components/layout/StickyConsultation';
 import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import { createSeoMetadata } from '@/lib/seo';
+import { SITE } from '@/content/site';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -24,10 +25,10 @@ const inter = Inter({
 });
 
 export const metadata = createSeoMetadata({
-  title: 'Sparta G Consultancy — UAE & Dubai Business Setup',
-  titleTemplate: '%s — Sparta G Consultancy',
+  title: `${SITE.companyName} — UAE & Dubai Business Setup`,
+  titleTemplate: `%s — ${SITE.companyName}`,
   description:
-    'Sparta G Consultancy guides founders, groups and international companies through company formation, free zone, mainland and offshore setup, corporate banking and PRO services in the UAE.',
+    `${SITE.companyName} guides founders, groups and international companies through company formation, free zone, mainland and offshore setup, corporate banking and PRO services in the UAE.`,
   openGraphDescription: 'Your vision deserves a place in Dubai. Full-service UAE business establishment and corporate services.',
   canonicalPath: '/',
 });

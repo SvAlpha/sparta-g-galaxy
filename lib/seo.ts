@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE } from '@/content/site';
 
 const SITE_URL = new URL('https://spartagconsultancy.com');
 
@@ -32,7 +33,7 @@ export function createSeoMetadata({
       title,
       description: openGraphDescription,
       url: canonicalUrl,
-      siteName: 'Sparta G Consultancy',
+      siteName: SITE.companyName,
       locale: 'en_AE',
       type: 'website',
       images: [{ url: image, alt: imageAlt }],

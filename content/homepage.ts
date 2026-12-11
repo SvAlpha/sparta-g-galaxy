@@ -250,17 +250,3 @@ export const BLOG_FALLBACKS: BlogPost[] = [
     imageAlt: 'Business meeting in a Dubai office',
   },
 ];
-
-export const CONTACT = {
-  /** PRODUCTION: verify all contact details. */
-  address: 'Business Bay, Dubai, United Arab Emirates',
-  phone: '+971 4 000 0000',
-  phoneHref: 'tel:+97140000000',
-  email: 'info@spartagconsultancy.com',
-};
-
-export const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' as const },
-  { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'instagram' as const },
-  { label: 'X', href: 'https://x.com/', icon: 'x' as const },
-];

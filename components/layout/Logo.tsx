@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import Link from 'next/link';
+import { SITE } from '@/content/site';
 
 /**
  * Interim wordmark for the review build.
@@ -8,7 +9,7 @@ import Link from 'next/link';
  */
 export default function Logo({ light = false, className }: { light?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="Sparta G Consultancy — home" className={clsx('inline-flex items-center gap-3', className)}>
+    <Link href="/" aria-label={`${SITE.companyName} — home`} className={clsx('inline-flex items-center gap-3', className)}>
       <span
         aria-hidden
         className={clsx(
@@ -25,7 +26,7 @@ export default function Logo({ light = false, className }: { light?: boolean; cl
             light ? 'text-dark-foreground' : 'text-navy',
           )}
         >
-          SPARTA G
+          {SITE.companyName.toUpperCase()}
         </span>
         <span
           className={clsx(

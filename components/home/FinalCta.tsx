@@ -4,7 +4,7 @@ import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Button from '@/components/ui/Button';
 import Eyebrow from '@/components/ui/Eyebrow';
-import { CONTACT } from '@/content/homepage';
+import { SITE } from '@/content/site';
 
 export default function FinalCta() {
   return (
@@ -34,14 +34,14 @@ export default function FinalCta() {
                 Book a Consultation
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Button>
-              <Button href={CONTACT.phoneHref} external={false} variant="outlineLight" size="lg">
-                {CONTACT.phone}
+              <Button href={SITE.phoneHref} external={false} variant="outlineLight" size="lg">
+                {SITE.phone}
               </Button>
             </div>
             <p className="mt-8 text-[13px] text-secondary">
               Prefer email?{' '}
-              <a href={`mailto:${CONTACT.email}`} className="text-gold-200 underline decoration-gold-200/40 underline-offset-4 hover:decoration-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
-                {CONTACT.email}
+              <a href={`mailto:${SITE.email}`} className="text-gold-200 underline decoration-gold-200/40 underline-offset-4 hover:decoration-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                {SITE.email}
               </a>
             </p>
           </Reveal>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Section from '@/components/ui/Section';
 import Container from '@/components/ui/Container';
 import Eyebrow from '@/components/ui/Eyebrow';
+import { SITE } from '@/content/site';
 
 export type BreadcrumbItem = {
   label: string;
@@ -45,7 +46,7 @@ export default function PageHeader({ title, subtitle, breadcrumb }: PageHeaderPr
         </nav>
 
         <div className="mt-10 max-w-3xl">
-          <Eyebrow tone="dark">Sparta G Consultancy</Eyebrow>
+          <Eyebrow tone="dark">{SITE.companyName}</Eyebrow>
           <h1 className="mt-5 font-display text-5xl font-medium leading-[1.05] text-dark-foreground sm:text-6xl">
             {title}
           </h1>

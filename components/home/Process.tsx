@@ -4,7 +4,13 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import { PROCESS, PROCESS_SCOPE_NOTE } from '@/content/homepage';
 
-export default function Process() {
+export default function Process({
+  showScopeNote = true,
+  showVisaSample = true,
+}: {
+  showScopeNote?: boolean;
+  showVisaSample?: boolean;
+} = {}) {
   return (
     <Section tone="ivory" ariaLabel="Our process">
       <Container>
@@ -41,7 +47,7 @@ export default function Process() {
                         {step.title}
                       </h3>
                       <p className="mt-3 text-[15px] leading-relaxed text-light-body">{step.body}</p>
-                      {step.title === 'Visa' && (
+                      {showVisaSample && step.title === 'Visa' && (
                         <p className="mt-3 text-sm leading-relaxed text-light-body">
                           Sample: Investor visas and Emirates IDs coordinated alongside your license.
                         </p>
@@ -52,11 +58,13 @@ export default function Process() {
               </ol>
             </div>
 
-            <Reveal delay={0.2}>
-              <div className="mt-12 border-s border-gold-500/50 ps-5">
-                <p className="text-[15px] leading-relaxed text-light-body">{PROCESS_SCOPE_NOTE}</p>
-              </div>
-            </Reveal>
+            {showScopeNote && (
+              <Reveal delay={0.2}>
+                <div className="mt-12 border-s border-gold-500/50 ps-5">
+                  <p className="text-[15px] leading-relaxed text-light-body">{PROCESS_SCOPE_NOTE}</p>
+                </div>
+              </Reveal>
+            )}
           </div>
         </div>
       </Container>

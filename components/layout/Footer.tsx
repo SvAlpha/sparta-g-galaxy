@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import Logo from '@/components/layout/Logo';
 import DubaiClock from '@/components/layout/DubaiClock';
-import { NAV_ITEMS, LEGAL_LINKS } from '@/content/navigation';
+import { NAV_ITEMS, FOOTER_ONLY_LINKS, LEGAL_LINKS } from '@/content/navigation';
 import { SERVICES } from '@/content/homepage';
 import { SITE } from '@/content/site';
 
@@ -55,7 +55,7 @@ export default function Footer() {
           <nav aria-label="Footer" className="lg:col-span-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-gold-200">Explore</h3>
             <ul className="mt-5 space-y-3">
-              {NAV_ITEMS.map((item) => (
+              {[...NAV_ITEMS, ...FOOTER_ONLY_LINKS].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {item.label}

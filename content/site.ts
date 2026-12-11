@@ -1,6 +1,6 @@
 // REPLACE WITH CLIENT DETAILS
 export const SITE = {
-  companyName: 'Example Consultancy',
+  companyName: 'Sparta G Galaxy',
   phone: '+1 (202) 555-0147',
   phoneHref: 'tel:+12025550147',
   email: 'hello@example.com',

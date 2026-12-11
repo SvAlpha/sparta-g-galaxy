@@ -1,4 +1,5 @@
 import { Camera, Link2, Mail, MapPin, Phone, X } from 'lucide-react';
+import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import Logo from '@/components/layout/Logo';
 import DubaiClock from '@/components/layout/DubaiClock';
@@ -52,9 +53,9 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                  <Link href={item.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -66,9 +67,9 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                  <Link href={s.href} className="text-sm text-secondary transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {s.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -117,9 +118,9 @@ export default function Footer() {
             <ul className="flex gap-6">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
+                  <Link href={l.href} className="transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

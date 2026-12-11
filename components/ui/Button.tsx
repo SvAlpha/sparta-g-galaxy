@@ -38,9 +38,15 @@ export default function Button({
     className,
   );
 
-  if (href && external) {
+  if (href && (external || href.startsWith('tel:') || href.startsWith('mailto:'))) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer" aria-disabled={disabled}>
+      <a
+        href={href}
+        className={classes}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        aria-disabled={disabled}
+      >
         {children}
       </a>
     );

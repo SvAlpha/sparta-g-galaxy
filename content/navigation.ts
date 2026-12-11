@@ -1,13 +1,11 @@
 export type NavItem = { label: string; href: string };
 
-/** Inner pages ship in phase 2 — links are pre-wired. */
+/** Page routes are pre-wired; page implementations ship separately. */
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Packages', href: '/packages' },
-  { label: 'Blogs', href: '/blogs' },
   { label: 'FAQ', href: '/faq' },
-  { label: 'Careers', href: '/careers' },
+  { label: 'Blog', href: '/blogs' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -64,7 +64,11 @@ export function validateContactForm(payload: unknown): ContactValidation {
     fieldErrors.phone = 'Enter a valid phone number.';
   }
 
-  if (values.company.length > 120) fieldErrors.company = 'Use 120 characters or fewer.';
+  if ('company' in record && typeof record.company !== 'string') {
+    fieldErrors.company = 'Enter a valid company name.';
+  } else if (values.company.length > 120) {
+    fieldErrors.company = 'Use 120 characters or fewer.';
+  }
 
   if (!CONTACT_SERVICE_OPTIONS.includes(values.service)) {
     fieldErrors.service = 'Choose a service from the list.';

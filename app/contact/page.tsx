@@ -1,12 +1,14 @@
 import ContactForm from '@/components/contact/ContactForm';
+import ContactDetails from '@/components/contact/ContactDetails';
 import Container from '@/components/ui/Container';
 import PageHeader from '@/components/ui/PageHeader';
 import Section from '@/components/ui/Section';
+import { SITE } from '@/content/site';
 import { createSeoMetadata } from '@/lib/seo';
 
 export const metadata = createSeoMetadata({
   title: 'Contact',
-  description: 'Contact details and enquiry form for Example Consultancy.',
+  description: `Contact ${SITE.companyName} using the enquiry form or the contact details on this page.`,
   canonicalPath: '/contact',
 });
 
@@ -15,7 +17,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Contact"
-        subtitle="Contact details and enquiry form for Example Consultancy."
+        subtitle={`Contact ${SITE.companyName} using the details below or send us an enquiry.`}
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
       />
       <Section tone="ivory">
@@ -25,15 +27,8 @@ export default function ContactPage() {
               <ContactForm />
             </section>
 
-            <aside aria-labelledby="contact-details-heading" className="lg:col-span-5">
-              <div className="rounded-card border border-gold-500/30 bg-navy-950 p-6 text-dark-foreground sm:p-8">
-                <h2 id="contact-details-heading" className="font-display text-3xl font-medium">
-                  Contact details
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-secondary">
-                  Contact information is being prepared.
-                </p>
-              </div>
+            <aside aria-label="Contact details" className="lg:col-span-5">
+              <ContactDetails />
             </aside>
           </div>
         </Container>

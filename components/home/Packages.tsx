@@ -8,20 +8,29 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { PACKAGES, type Pack } from '@/content/homepage';
+import { PACKAGE_PAGE_CONTENT } from '@/content/packages';
 
-export default function Packages() {
+export default function Packages({
+  showPrices = true,
+  tone = 'navy',
+}: {
+  showPrices?: boolean;
+  tone?: 'navy' | 'ivory';
+}) {
   return (
-    <Section tone="navy" id="packages" ariaLabel="Business packages">
+    <Section tone={tone} id="packages" ariaLabel="Business packages">
       <Container>
         <SectionHeading
-          eyebrow="Packages & pricing"
-          tone="dark"
+          eyebrow={showPrices ? 'Packages & pricing' : PACKAGE_PAGE_CONTENT.sectionEyebrow}
+          tone={tone === 'navy' ? 'dark' : 'light'}
           title={
             <>
               <em className="italic text-gold-200">Four</em> ways to establish in the UAE.
             </>
           }
-          lead="Clear scopes, fixed fees, and an enquiry path for every package."
+          lead={showPrices
+            ? 'Clear scopes, fixed fees, and an enquiry path for every package.'
+            : PACKAGE_PAGE_CONTENT.sectionSubtitle}
         />
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -34,7 +43,7 @@ export default function Packages() {
                   !p.featured && 'hover:-translate-y-1 hover:border-gold-500/70 hover:shadow-soft motion-reduce:hover:translate-y-0',
                 )}
               >
-                {p.featured && (
+                {p.featured && showPrices && (
                   <Badge tone="dark" className="absolute -top-3 start-7 px-3.5">
                     Recommended
                   </Badge>
@@ -48,19 +57,27 @@ export default function Packages() {
                 </p>
 
                 <div className={clsx('mt-7 border-t pt-7', p.featured ? 'border-white/15' : 'border-gold-500/25')}>
-                  <div className="flex items-baseline gap-2">
-                    <span className={clsx('font-display text-[34px] font-semibold', p.featured ? 'text-gold-200' : 'text-navy-950')}>
-                      AED {p.priceAED}
-                    </span>
-                  </div>
-                  <span
-                    className={clsx(
-                      'mt-1 block text-[11px] uppercase tracking-[0.14em]',
-                      p.featured ? 'text-secondary' : 'text-muted',
-                    )}
-                  >
-                    {p.priceNote}
-                  </span>
+                  {showPrices ? (
+                    <>
+                      <div className="flex items-baseline gap-2">
+                        <span className={clsx('font-display text-[34px] font-semibold', p.featured ? 'text-gold-200' : 'text-navy-950')}>
+                          AED {p.priceAED}
+                        </span>
+                      </div>
+                      <span
+                        className={clsx(
+                          'mt-1 block text-[11px] uppercase tracking-[0.14em]',
+                          p.featured ? 'text-secondary' : 'text-muted',
+                        )}
+                      >
+                        {p.priceNote}
+                      </span>
+                    </>
+                  ) : (
+                    <p className={clsx('font-display text-2xl font-medium', p.featured ? 'text-gold-200' : 'text-gold-700')}>
+                      {PACKAGE_PAGE_CONTENT.quoteLabel}
+                    </p>
+                  )}
                 </div>
 
                 <ul className="mt-7 flex-1 space-y-3">
@@ -92,12 +109,14 @@ export default function Packages() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
-          <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-secondary">
-            All prices are in AED. Final scope and cost depend on jurisdiction, activities and visa
-            requirements — your quotation is confirmed after consultation, before anything is filed.
-          </p>
-        </Reveal>
+        {showPrices && (
+          <Reveal delay={0.2}>
+            <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-secondary">
+              All prices are in AED. Final scope and cost depend on jurisdiction, activities and visa
+              requirements — your quotation is confirmed after consultation, before anything is filed.
+            </p>
+          </Reveal>
+        )}
       </Container>
     </Section>
   );

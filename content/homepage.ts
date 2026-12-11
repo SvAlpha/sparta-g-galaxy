@@ -38,6 +38,7 @@ export type Pack = {
   featured?: boolean;
 };
 
+// SAMPLE COPY: REPLACE WITH CLIENT TEXT
 export const PACKAGES: Pack[] = [
   {
     name: 'Basic',

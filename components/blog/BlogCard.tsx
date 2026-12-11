@@ -45,9 +45,11 @@ export default function BlogCard({ post }: { post: BlogCardData }) {
         </h3>
         <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-light-body">{post.excerpt}</p>
         <div className="mt-7 flex items-center justify-between">
-          <span className="text-[11px] uppercase tracking-[0.14em] text-muted">
-            {post.readTime ? `${post.readTime} read` : post.category}
-          </span>
+          {post.readTime && (
+            <span className="text-[11px] uppercase tracking-[0.14em] text-muted">
+              {post.readTime} read
+            </span>
+          )}
           <ArrowLink href={`/blog/${post.slug}`}>Read</ArrowLink>
         </div>
       </div>

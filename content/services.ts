@@ -248,3 +248,10 @@ export const SERVICES_OVERVIEW_COPY = {
   ctaBody: 'Tell us what you are looking to establish, and we can discuss which service may fit your needs.',
   ctaLabel: 'Book a Consultation',
 } as const;
+
+export const SERVICE_DETAIL_CTA_COPY = {
+  eyebrow: 'Next steps',
+  lead: 'Let’s discuss your',
+  accent: 'plans.',
+  buttonLabel: 'Book a Consultation',
+} as const;

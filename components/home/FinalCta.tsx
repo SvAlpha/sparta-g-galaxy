@@ -30,7 +30,7 @@ export default function FinalCta() {
           </Reveal>
           <Reveal delay={0.22}>
             <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href="/contact" size="lg">
+              <Button href="/contact#form" size="lg">
                 Book a Consultation
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Button>

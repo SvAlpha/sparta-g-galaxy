@@ -219,7 +219,7 @@ export default function Header() {
 
           <div className="flex items-center gap-3">
             <Button
-              href="/contact"
+              href="/contact#form"
               variant="outlineGold"
               className={clsx(
                 'hidden !px-5 !text-[15px] !font-medium !tracking-wide',
@@ -360,7 +360,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-8">
-                <Button href="/contact" variant="outlineGold" size="lg" className="w-full !text-[15px] !font-medium !tracking-wide">
+                <Button href="/contact#form" variant="outlineGold" size="lg" className="w-full !text-[15px] !font-medium !tracking-wide">
                   Book a Consultation
                 </Button>
               </div>

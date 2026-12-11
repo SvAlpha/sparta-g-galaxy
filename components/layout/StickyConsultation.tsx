@@ -55,7 +55,7 @@ export default function StickyConsultation() {
           className="sticky-consultation-position"
         >
           <Link
-            href="/contact"
+            href="/contact#form"
             aria-label="Book a Consultation"
             className="sticky-consultation-button"
           >

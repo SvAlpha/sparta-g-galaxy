@@ -97,7 +97,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...rise(0.7)} className="reduced-motion-visible mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact" size="lg" className="hero-primary-button !text-[15px] !font-medium !tracking-wide">
+              <Button href="/contact#form" size="lg" className="hero-primary-button !text-[15px] !font-medium !tracking-wide">
                 {HERO.primary}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Button>

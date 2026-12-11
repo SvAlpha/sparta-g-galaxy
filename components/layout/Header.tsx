@@ -132,7 +132,7 @@ export default function Header() {
           <Logo light />
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="hidden h-full items-center gap-8 xl:flex">
+          <nav aria-label="Primary" className="hidden h-full items-center gap-8 lg:flex">
             {navLink(NAV_ITEMS[0])}
             {navLink(NAV_ITEMS[1])}
 
@@ -222,8 +222,8 @@ export default function Header() {
               href="/contact#form"
               variant="outlineGold"
               className={clsx(
-                'hidden !px-5 !text-[15px] !font-medium !tracking-wide',
-                heroPassed ? 'sm:hidden' : 'sm:inline-flex',
+                '!hidden !px-5 !text-[15px] !font-medium !tracking-wide',
+                !heroPassed && 'lg:!inline-flex',
               )}
             >
               Book a Consultation
@@ -236,7 +236,7 @@ export default function Header() {
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
               className={clsx(
-                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-dark-foreground transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 xl:hidden',
+                'grid h-11 w-11 place-items-center rounded-btn border border-gold-500/50 text-dark-foreground transition-colors hover:border-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 lg:hidden',
               )}
             >
               {menuOpen ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
@@ -255,7 +255,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={reduce ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.35, ease: EASE }}
-            className="overflow-hidden border-b border-gold-500/25 bg-navy-950 xl:hidden"
+            className="overflow-hidden border-b border-gold-500/25 bg-navy-950 lg:hidden"
           >
             <Container className="pb-10 pt-6">
               <nav aria-label="Mobile" className="flex flex-col">
@@ -360,7 +360,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-8">
-                <Button href="/contact#form" variant="outlineGold" size="lg" className="w-full !text-[15px] !font-medium !tracking-wide">
+                <Button href="/contact#form" variant="primary" size="lg" className="w-full !text-[15px] !font-medium !tracking-wide">
                   Book a Consultation
                 </Button>
               </div>

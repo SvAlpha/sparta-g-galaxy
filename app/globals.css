@@ -119,6 +119,16 @@
     pointer-events: none;
   }
 
+  .page-header + .section-divider {
+    padding-block-start: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .page-header + .section-divider {
+      padding-block-start: 4rem;
+    }
+  }
+
   .nav-underline::after {
     transform-origin: left center;
   }
@@ -205,7 +215,8 @@
   }
 
   .whatsapp-button-position {
-    inset-block-end: calc(6rem + env(safe-area-inset-bottom));
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline-end: calc(1rem + env(safe-area-inset-right));
   }
 
   @media (min-width: 640px) {
@@ -213,9 +224,6 @@
       inset-block-end: calc(5rem + env(safe-area-inset-bottom));
     }
 
-    .whatsapp-button-position {
-      inset-block-end: calc(1.25rem + env(safe-area-inset-bottom));
-    }
   }
 
   @media (min-width: 768px) and (hover: hover) {

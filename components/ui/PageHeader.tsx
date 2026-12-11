@@ -17,7 +17,7 @@ type PageHeaderProps = {
 
 export default function PageHeader({ title, subtitle, breadcrumb }: PageHeaderProps) {
   return (
-    <Section tone="navy" className="relative overflow-hidden pb-12 pt-32 sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40 xl:pb-20">
+    <Section tone="navy" className="page-header relative overflow-hidden pb-10 pt-[7.5rem] sm:pb-10 sm:pt-[7.5rem] lg:pb-14 lg:pt-36 xl:pb-14 xl:pt-36">
       <Container className="relative z-10">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-secondary">
@@ -45,7 +45,7 @@ export default function PageHeader({ title, subtitle, breadcrumb }: PageHeaderPr
           </ol>
         </nav>
 
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-6 max-w-3xl">
           <Eyebrow tone="dark">{SITE.companyName}</Eyebrow>
           <h1 className="mt-5 font-display text-5xl font-medium leading-[1.05] text-dark-foreground sm:text-6xl">
             {title}

@@ -9,7 +9,7 @@ import { SITE } from '@/content/site';
  */
 export default function Logo({ light = false, className }: { light?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label={`${SITE.companyName} — home`} className={clsx('inline-flex items-center gap-3', className)}>
+    <Link href="/" aria-label={`${SITE.companyName} — home`} className={clsx('inline-flex items-center gap-3 whitespace-nowrap', className)}>
       <span
         aria-hidden
         className={clsx(
@@ -19,10 +19,10 @@ export default function Logo({ light = false, className }: { light?: boolean; cl
       >
         G
       </span>
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={clsx(
-            'font-display text-[21px] font-semibold tracking-[0.06em]',
+            'whitespace-nowrap font-display text-[15px] font-semibold tracking-[0.04em] sm:text-[19px] lg:text-[21px] lg:tracking-[0.06em]',
             light ? 'text-dark-foreground' : 'text-navy',
           )}
         >
@@ -30,7 +30,7 @@ export default function Logo({ light = false, className }: { light?: boolean; cl
         </span>
         <span
           className={clsx(
-            'mt-1.5 text-[9px] font-semibold uppercase tracking-[0.34em]',
+            'mt-1.5 hidden text-[9px] font-semibold uppercase tracking-[0.34em] lg:block',
             light ? 'text-secondary' : 'text-slate-soft',
           )}
         >

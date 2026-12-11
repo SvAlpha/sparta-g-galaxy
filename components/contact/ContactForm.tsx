@@ -138,7 +138,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="rounded-card border border-gold-500/25 bg-white p-6 shadow-soft sm:p-8 lg:p-10" onSubmit={handleSubmit} noValidate>
+    <form className="rounded-card border border-gold-500/25 bg-white p-6 pb-24 shadow-soft sm:p-8 sm:pb-20 lg:p-10 lg:pb-20" onSubmit={handleSubmit} noValidate>
       <h2 className="font-display text-3xl font-medium text-navy-950 sm:text-4xl">Send an enquiry</h2>
       <div aria-hidden className="hairline-gradient mt-5 h-px w-16" />
       <p className="mt-5 text-base leading-relaxed text-light-body">

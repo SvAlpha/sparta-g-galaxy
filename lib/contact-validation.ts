@@ -70,7 +70,7 @@ export function validateContactForm(payload: unknown): ContactValidation {
     fieldErrors.company = 'Use 120 characters or fewer.';
   }
 
-  if (!CONTACT_SERVICE_OPTIONS.includes(values.service)) {
+  if (!CONTACT_SERVICE_OPTIONS.some(({ value }) => value === values.service)) {
     fieldErrors.service = 'Choose a service from the list.';
   }
 

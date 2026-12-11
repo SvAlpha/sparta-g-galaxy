@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
@@ -64,7 +65,12 @@ function readServerFieldErrors(result: unknown): ContactFieldErrors {
 }
 
 export default function ContactForm() {
-  const [values, setValues] = useState(INITIAL_VALUES);
+  const searchParams = useSearchParams();
+  const [values, setValues] = useState(() => ({
+    ...INITIAL_VALUES,
+    service:
+      CONTACT_SERVICE_OPTIONS.find(({ value }) => value === searchParams.get('service'))?.value ?? '',
+  }));
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [statusMessage, setStatusMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
@@ -219,8 +225,8 @@ export default function ContactForm() {
               Select a service
             </option>
             {CONTACT_SERVICE_OPTIONS.map((service) => (
-              <option key={service} value={service}>
-                {service}
+              <option key={service.value} value={service.value}>
+                {service.label}
               </option>
             ))}
           </select>

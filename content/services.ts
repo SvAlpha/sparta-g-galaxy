@@ -232,7 +232,7 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export const CONTACT_SERVICE_OPTIONS = SERVICES.map(({ label }) => label);
+export const CONTACT_SERVICE_OPTIONS = SERVICES.map(({ label, slug }) => ({ label, value: slug }));
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((service) => service.slug === slug);

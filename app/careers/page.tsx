@@ -8,13 +8,15 @@ import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { CAREERS_PAGE_CONTENT } from '@/content/careers';
 import { SITE } from '@/content/site';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
-export const metadata = createSeoMetadata({
-  title: 'Careers',
-  description: CAREERS_PAGE_CONTENT.subtitle,
-  canonicalPath: '/careers',
-});
+export function generateMetadata() {
+  return createNoIndexMetadata({
+    title: CAREERS_PAGE_CONTENT.title,
+    description: CAREERS_PAGE_CONTENT.subtitle,
+    canonicalPath: '/careers',
+  });
+}
 
 export default function CareersPage() {
   return (

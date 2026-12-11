@@ -41,3 +41,14 @@ export function createSeoMetadata({
     robots: { index: true, follow: true },
   };
 }
+
+export function createNoIndexMetadata(options: SeoMetadataOptions): Metadata {
+  const title = `${options.title} | ${SITE.name}`;
+  const metadata = createSeoMetadata({ ...options, title });
+
+  return {
+    ...metadata,
+    title: { absolute: title },
+    robots: { index: false, follow: true },
+  };
+}

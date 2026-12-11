@@ -4,13 +4,15 @@ import PageHeader from '@/components/ui/PageHeader';
 import Reveal from '@/components/ui/Reveal';
 import Section from '@/components/ui/Section';
 import { BLOG_ARTICLES, BLOG_PAGE_CONTENT } from '@/content/blog';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
-export const metadata = createSeoMetadata({
-  title: 'Blog',
-  description: BLOG_PAGE_CONTENT.subtitle,
-  canonicalPath: '/blog',
-});
+export function generateMetadata() {
+  return createNoIndexMetadata({
+    title: 'Blog',
+    description: BLOG_PAGE_CONTENT.subtitle,
+    canonicalPath: '/blog',
+  });
+}
 
 export default function BlogPage() {
   return (

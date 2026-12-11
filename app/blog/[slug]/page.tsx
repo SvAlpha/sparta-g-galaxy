@@ -7,8 +7,7 @@ import Container from '@/components/ui/Container';
 import PageHeader from '@/components/ui/PageHeader';
 import Section from '@/components/ui/Section';
 import { BLOG_ARTICLES, BLOG_PAGE_CONTENT } from '@/content/blog';
-import { SITE } from '@/content/site';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -35,15 +34,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getArticle(slug);
   if (!post) notFound();
 
-  const title = `${post.title} | ${SITE.name}`;
-  return {
-    ...createSeoMetadata({
-      title,
-      description: post.excerpt,
-      canonicalPath: `/blog/${post.slug}`,
-    }),
-    title: { absolute: title },
-  };
+  return createNoIndexMetadata({
+    title: post.title,
+    description: post.excerpt,
+    canonicalPath: `/blog/${post.slug}`,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

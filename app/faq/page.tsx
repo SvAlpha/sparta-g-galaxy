@@ -7,13 +7,15 @@ import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ServiceFaqAccordion from '@/components/services/ServiceFaqAccordion';
 import { FAQ_PAGE_CONTENT } from '@/content/faq';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
-export const metadata = createSeoMetadata({
-  title: 'FAQ',
-  description: FAQ_PAGE_CONTENT.subtitle,
-  canonicalPath: '/faq',
-});
+export function generateMetadata() {
+  return createNoIndexMetadata({
+    title: FAQ_PAGE_CONTENT.title,
+    description: FAQ_PAGE_CONTENT.subtitle,
+    canonicalPath: '/faq',
+  });
+}
 
 export default function FaqPage() {
   return (

@@ -6,13 +6,15 @@ import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Packages from '@/components/home/Packages';
 import { PACKAGE_PAGE_CONTENT } from '@/content/packages';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
-export const metadata = createSeoMetadata({
-  title: 'Packages',
-  description: PACKAGE_PAGE_CONTENT.subtitle,
-  canonicalPath: '/packages',
-});
+export function generateMetadata() {
+  return createNoIndexMetadata({
+    title: PACKAGE_PAGE_CONTENT.title,
+    description: PACKAGE_PAGE_CONTENT.subtitle,
+    canonicalPath: '/packages',
+  });
+}
 
 export default function PackagesPage() {
   return (

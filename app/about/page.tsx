@@ -8,13 +8,15 @@ import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Process from '@/components/home/Process';
 import { ABOUT_PAGE_CONTENT } from '@/content/about';
-import { createSeoMetadata } from '@/lib/seo';
+import { createNoIndexMetadata } from '@/lib/seo';
 
-export const metadata = createSeoMetadata({
-  title: 'About',
-  description: ABOUT_PAGE_CONTENT.subtitle,
-  canonicalPath: '/about',
-});
+export function generateMetadata() {
+  return createNoIndexMetadata({
+    title: ABOUT_PAGE_CONTENT.pageTitle,
+    description: ABOUT_PAGE_CONTENT.subtitle,
+    canonicalPath: '/about',
+  });
+}
 
 export default function AboutPage() {
   return (

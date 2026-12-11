@@ -177,11 +177,11 @@ export default function Header() {
                       <ul className="grid gap-1 sm:grid-cols-2">
                         {SERVICES.map((s: ServiceItem) => {
                           const Icon = SERVICE_ICONS[s.icon];
-                          const active = pathname === s.href;
+                          const active = pathname === `/services/${s.slug}`;
                           return (
                             <li key={s.label}>
                               <Link
-                                href={s.href}
+                                href={`/services/${s.slug}`}
                                 aria-current={active ? 'page' : undefined}
                                 className={clsx(
                                   'group flex min-h-14 items-start gap-3 rounded-btn px-4 py-3 transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',
@@ -318,11 +318,11 @@ export default function Header() {
                           </li>
                           {SERVICES.map((s) => {
                             const Icon = SERVICE_ICONS[s.icon];
-                            const active = pathname === s.href;
+                            const active = pathname === `/services/${s.slug}`;
                             return (
                               <li key={s.label}>
                                 <Link
-                                  href={s.href}
+                                  href={`/services/${s.slug}`}
                                   aria-current={active ? 'page' : undefined}
                                   className={clsx(
                                     'flex min-h-11 items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium transition-colors hover:bg-white/5 hover:text-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200',

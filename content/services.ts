@@ -237,3 +237,14 @@ export const CONTACT_SERVICE_OPTIONS = SERVICES.map(({ label }) => label);
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((service) => service.slug === slug);
 }
+
+export const SERVICES_OVERVIEW_COPY = {
+  subtitle: 'Explore support for company formation, jurisdiction planning and corporate services.',
+  eyebrow: 'Our services',
+  heading: 'A considered approach to your UAE setup.',
+  ctaEyebrow: 'Start a conversation',
+  ctaLead: 'A clear next step starts with',
+  ctaAccent: 'your plans.',
+  ctaBody: 'Tell us what you are looking to establish, and we can discuss which service may fit your needs.',
+  ctaLabel: 'Book a Consultation',
+} as const;

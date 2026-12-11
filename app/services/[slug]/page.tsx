@@ -25,14 +25,15 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
+  const title = `${service.label} | ${SITE.name}`;
 
   return {
     ...createSeoMetadata({
-      title: service.label,
+      title,
       description: service.description,
       canonicalPath: `/services/${service.slug}`,
     }),
-    title: { absolute: `${service.label} | ${SITE.name}` },
+    title: { absolute: title },
     robots: { index: false, follow: true },
   };
 }

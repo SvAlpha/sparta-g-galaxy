@@ -6,10 +6,14 @@ import Reveal from '@/components/ui/Reveal';
 import ArrowLink from '@/components/ui/ArrowLink';
 
 const GLANCE = [
-  { term: 'Base of operations', detail: 'Dubai, United Arab Emirates' },
-  { term: 'Jurisdictions', detail: 'Free zone · Mainland · Offshore' },
-  { term: 'Scope', detail: 'Formation through banking & PRO' },
-  { term: 'Pricing', detail: 'Fixed-fee package structure' },
+  // TODO: no source text for this label.
+  { term: 'Base of operations', detail: 'Dubai or other Emirates of the UAE' },
+  // TODO: no source text for this label.
+  { term: 'Jurisdictions', detail: 'the mainland or free zone' },
+  // TODO: no source text for this label.
+  { term: 'Scope', detail: 'We make things easy for new entrepreneurs, whether it’s company formation, getting a trade license, or Opening a Bank Account in Dubai.' }, // TODO: confirm with client; CONFIRM WITH CLIENT (licensing claim)
+  // TODO: no source text for this label.
+  { term: 'Pricing', detail: 'We offer competitive packages tailored to suit all budgets and needs.' }, // TODO: confirm with client; CONFIRM WITH CLIENT (package/fee claim)
 ];
 
 export default function AboutIntro() {
@@ -19,25 +23,22 @@ export default function AboutIntro() {
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="About Sparta G"
+              eyebrow="About Us"
               title={
                 <>
-                  A <em className="italic text-gold-700">clearer</em> path to doing business in the UAE.
+                  Welcome to Sparta <em className="italic text-gold-700">Galaxy</em>
                 </>
               }
             />
             <Reveal delay={0.1}>
               <p className="mt-8 text-lg leading-8 text-light-body sm:text-xl sm:leading-9">
-                Sparta G Consultancy is a Dubai-based business setup consultancy. We guide founders,
-                corporate groups and international companies through every step of establishing
-                operations in the UAE — and we handle the filings in between.
+                Worried about how to set up a business in Dubai and the UAE? Sparta galaxy Management Consultancies is there to help you set up a company and understand all the things which are essential in terms of business formation in Dubai in a straightforward and hassle-free manner.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mt-5 text-base leading-relaxed text-light-body sm:text-lg sm:leading-8">
-                From the first conversation, we map the jurisdiction, structure and compliance steps
-                that fit your trade — free zone, mainland or offshore — and carry your file through
-                license issuance, corporate banking, visas and PRO services.
+                {/* TODO: confirm with client; CONFIRM WITH CLIENT (licensing claim). */}
+                We guide you through every step and help you understand everything essential for setting up your business. We assist with choosing the right jurisdiction, license type, and legal structure.
               </p>
             </Reveal>
 

@@ -36,12 +36,7 @@ export const SERVICES: ServiceItem[] = [
       'Coordination of submission materials',
       'Guidance on next steps after setup',
     ],
-    // TODO: no source text
-    audience: [
-      'Founders planning a first UAE business presence',
-      'International businesses exploring local setup options',
-      'Existing teams seeking support to organize a new entity',
-    ],
+    audience: ['If you are planning to open your business in Dubai, UAE'],
     // TODO: no source text
     process: [
       { title: 'Understand your plans', description: 'We discuss the activity, ownership and practical needs you have in mind.' },
@@ -76,12 +71,7 @@ export const SERVICES: ServiceItem[] = [
       'a detailed business plan',
       'lease premises and acquire an operating license from the FZA', // TODO: confirm with client (licensing/process claim)
     ],
-    // TODO: no source text
-    audience: [
-      'Founders exploring a free zone presence',
-      'Businesses comparing locations for a planned activity',
-      'International teams seeking help with UAE setup planning',
-    ],
+    audience: ['Foreign investors'],
     // TODO: no source text
     process: [
       { title: 'Discuss the activity', description: 'We clarify what the business plans to do and the setup needs to consider.' },
@@ -116,12 +106,7 @@ export const SERVICES: ServiceItem[] = [
       'get trade licenses and residency visas',
       'trademark registration',
     ],
-    // TODO: no source text
-    audience: [
-      'Businesses considering a mainland presence',
-      'Founders who want to clarify setup requirements for their activity',
-      'Teams planning operations that need a considered local setup',
-    ],
+    audience: ['investors and business establishments'],
     // TODO: no source text
     process: [
       { title: 'Map your requirements', description: 'We discuss the activity, intended operations and business priorities.' },
@@ -156,12 +141,7 @@ export const SERVICES: ServiceItem[] = [
       'Offer guidance in investment diversification.',
       'The economical packages to set up the company.',
     ],
-    // TODO: no source text
-    audience: [
-      'Businesses exploring an international holding structure',
-      'Owners seeking to discuss cross-border setup considerations',
-      'Teams that want support organizing an offshore formation enquiry',
-    ],
+    audience: ['local and international clients'],
     // TODO: no source text
     process: [
       { title: 'Clarify the purpose', description: 'We discuss the intended role of the entity and your broader objectives.' },
@@ -196,12 +176,7 @@ export const SERVICES: ServiceItem[] = [
       'introduction of bankers & fixing appointments',
       'support the owners of companies in managing their bank accounts',
     ],
-    // TODO: no source text
-    audience: [
-      'New businesses preparing to discuss corporate banking',
-      'Companies seeking help organizing their banking information',
-      'International owners planning banking conversations for a UAE business',
-    ],
+    audience: ['small, medium, and large companies as well as entrepreneurs'],
     // TODO: no source text
     process: [
       { title: 'Understand your profile', description: 'We discuss the business activity, ownership and intended account use.' },

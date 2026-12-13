@@ -1,87 +1,100 @@
 // SAMPLE COPY: REPLACE WITH CLIENT TEXT
 export const FAQ_PAGE_CONTENT = {
-  title: 'Frequently asked questions',
+  title: 'Frequently Asked Questions',
+  // TODO: no source text
   subtitle: 'General answers to common questions about exploring business setup and related support in the UAE.',
+  // TODO: no source text
   categoryLabel: 'Jump to a topic',
+  // TODO: no source text
   categoryHeadingBefore: 'Find a',
+  // TODO: no source text
   categoryHeadingAccent: 'topic.',
   categories: [
     {
       id: 'getting-started',
+      // TODO: no source text
       title: 'Getting started',
       faqs: [
         {
-          question: 'What information should I prepare before an initial discussion?',
-          answer: 'It is helpful to outline the activity you have in mind, who will own the business, and what you hope to do in the UAE. You can share more detail as your plans develop.',
+          question: 'WHO CAN FORM COMPANY?',
+          answer: 'Any share holder, Age between 21-70', // TODO: confirm with client; CONFIRM WITH CLIENT (eligibility claim)
         },
         {
-          question: 'How do I compare free zone and mainland options?',
-          answer: 'The options can differ in permitted activities, operating arrangements and application requirements. We can help identify the questions to confirm for your intended activity.',
+          question: 'HOW MUCH TIME IT TAKES TO FORM A COMPANY?',
+          answer: 'Within 4 working days after approval from the authority.', // TODO: confirm with client (processing-time claim)
         },
         {
-          question: 'Can I discuss my plans before I have made a decision?',
-          answer: 'Yes. An initial discussion can help organize the main considerations before you decide which route to explore further.',
+          question: 'IN WHICH PLACE OF UAE YOU DO COMPANY FORMATION?',
+          answer: 'Sharjah, Dubai, Ajman, RAS AL KHAIMAH.',
         },
       ],
     },
     {
       id: 'licensing',
+      // TODO: no source text
       title: 'Licensing and setup',
       faqs: [
         {
-          question: 'What details are needed to explore a business setup?',
-          answer: 'The relevant details depend on the activity and proposed structure. Common starting points include business activities, ownership information and the intended operating model.',
+          question: 'WHAT ARE THE 4 TYPES OF BUSINESS?',
+          answer: '1. Sole Proprietorship: Sole proprietorships are the most common type of online business due to their simplicity and how easy they are to create.\n2. Partnerships: Two heads are better than one, right?\n3. Limited Partnership: Corporation\n4. Limited Liability Company (LLC)', // TODO: confirm with client; CONFIRM WITH CLIENT (legal classification claim)
         },
         {
-          question: 'Can more than one activity be considered?',
-          answer: 'Potential activities can be reviewed together. Requirements should be confirmed for the specific activities and jurisdiction before any application is prepared.',
+          question: 'WHAT ARE THE 4 LEGAL FORMS OF BUSINESS OWNERSHIP?',
+          answer: '1. Sole Proprietorship.\n2. General Partnership.\n3. Limited Liability\n4. Company (LLC) Corporations', // TODO: confirm with client; CONFIRM WITH CLIENT (legal classification claim)
         },
         {
-          question: 'What does application support involve?',
-          answer: 'Support may include organizing information, preparing application materials and coordinating administrative steps within the agreed scope.',
+          question: 'REQUIRED DOCUMENTS FOR COMPANY FORMATION?',
+          answer: 'Passport copy, entry stamp of UAE, On boarding form, shareholder, manager, director s document, Photo (white background).', // TODO: confirm with client; CONFIRM WITH CLIENT (licensing/document claim)
         },
       ],
     },
     {
       id: 'banking',
+      // TODO: no source text
       title: 'Banking',
       faqs: [
         {
-          question: 'Can you help me prepare for a corporate bank account application?',
-          answer: 'We can help organize general application information and discuss preparation steps. Each bank makes its own assessment and requests its own supporting documents.',
+          question: 'WHERE IS THE BEST PLACE TO OPEN AN OFFSHORE BANK ACCOUNT?',
+          answer: 'Hong Kong, Singapore, Dubai', // TODO: confirm with client (banking recommendation)
         },
         {
-          question: 'Does a business setup guarantee that an account will be approved?',
-          answer: 'No. Account decisions are made by the bank, which assesses applications independently. We do not promise an approval or a particular outcome.',
+          question: 'WHICH BANK HAS MINIMUM BALANCE?',
+          answer: 'MASHREQ BANK, offers a zero balance account.', // TODO: confirm with client (bank product claim)
         },
         {
-          question: 'What documents might a bank request?',
-          answer: 'Requests vary by bank and applicant. The bank will provide its current document list and may request additional information during its review.',
+          question: 'WHICH BANK IS BEST FOR BUSINESS ACCOUNT IN UAE?',
+          answer: 'Mashreq bank, ENBD bank.', // TODO: confirm with client (banking recommendation)
         },
       ],
     },
     {
       id: 'after-setup',
+      // TODO: no source text
       title: 'After setup',
       faqs: [
         {
-          question: 'Can I ask about support after the initial setup?',
-          answer: 'You can discuss the administrative or business support you may need. Available services and scope can be confirmed during a conversation.',
+          question: 'WHAT ALL DOCUMENTS ARE REQUIRED FOR OPENING A BANK ACCOUNT IN UAE?',
+          answer: 'Required Documents for Business Accounts\n1. Trade License Copy(Full Set)\n2. MOA with all the amendments if any there\n3. Passport copies of all the shareholder\n4. Visa & Emirates ID copy of all the partners if resident.\n5. Personal Address proof if UAE resident\n6. Office Tenancy contract copy if any there\n7. All shareholder CV/Resume copy\n8. Company Profile/Websites\n9. Three supplier and Clients details along with invoices copies OR Prospects supplier & Clients\n10. Trade License copy of home town business if any there\n11. Last six months bank statement local/Home town to establish source of funds***', // TODO: confirm with client; CONFIRM WITH CLIENT (licensing/document claim)
         },
         {
-          question: 'Can my requirements change while I am planning?',
-          answer: 'Yes. If your activity, ownership plans or operating needs change, those details should be reviewed before proceeding with the next steps.',
+          question: 'BANK ACCOUNT CAN OPEN IN HOW MANY DAYS?',
+          answer: '14 working days.', // TODO: confirm with client (processing-time claim)
         },
         {
-          question: 'How do I ask a question that is not listed here?',
-          answer: 'Use the contact page to share your question and a brief outline of your plans. The team can follow up to understand what information may help.',
+          question: 'BANK ACCOUNT OPENING CHARGES?',
+          answer: 'Charges – Minimum AED 2000 to 5000 AED.', // TODO: confirm with client; CONFIRM WITH CLIENT (price/fee claim)
         },
       ],
     },
   ],
+  // TODO: no source text
   ctaEyebrow: 'Further questions',
+  // TODO: no source text
   ctaTitleBefore: 'Still have',
+  // TODO: no source text
   ctaTitleAccent: 'questions?',
+  // TODO: no source text
   ctaBody: 'Tell us what you are considering, and we can help identify the next points to clarify.',
+  // TODO: no source text
   ctaLabel: 'Contact our team',
 } as const;

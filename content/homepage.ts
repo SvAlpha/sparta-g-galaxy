@@ -123,31 +123,37 @@ export const PROCESS_SCOPE_NOTE =
 
 export const JURISDICTIONS = ['DMCC', 'IFZA', 'DIFC', 'ADGM', 'Meydan', 'RAKEZ'];
 
-// Sample testimonials: replace with verified client details before publishing.
+// CONFIRM WITH CLIENT: verify these legacy testimonials are authorized for reuse.
 export const TESTIMONIALS = [
   {
     quote:
-      'Sparta G walked our group from the first meeting to a licensed Dubai entity in weeks. One point of contact, zero surprises.',
-    name: 'Nadia M.',
+      'I was dealing with Pradeep Gupta, and Sparta galaxy, they are prompt, and professional and, would recommend them, I am Happy with their service, especially in Offshore Ac Opening, it was a tedious task, but they handled it well.', // CONFIRM WITH CLIENT (testimonial approval)
+    name: 'Mohit Joshy', // TODO: confirm with client (testimonial attribution)
+    // TODO: no source text
     role: 'Group Director',
+    // TODO: no source text
     company: 'Regional headquarters',
-    country: 'United Arab Emirates',
+    country: 'India', // TODO: confirm with client (testimonial attribution)
   },
   {
     quote:
-      'Their team identified the right free zone for our activity and handled every government step. We finally understood the process.',
-    name: 'Omar K.',
+      'Very professional, knowledgeable, client-oriented, and mostly very friendly. I highly recommend Mr. Pradeep Gupta in my smooth and easy communication, nice meeting him!', // CONFIRM WITH CLIENT (testimonial approval)
+    name: 'Igor Rastumkhanov', // TODO: confirm with client (testimonial attribution)
+    // TODO: no source text
     role: 'Founder & CEO',
+    // TODO: no source text
     company: 'Technology company',
-    country: 'United Arab Emirates',
+    country: 'Dubai', // TODO: confirm with client (testimonial attribution)
   },
   {
     quote:
-      'Visas, Emirates ID, banking — after the license, Sparta G kept working until everything was in place.',
-    name: 'Daniel R.',
+      "Professional. Pronto. Approachable. Delivers what's promised. Reasonable.\nMr. Pradeep Gupta @ Sparta galaxy is an excellent professional. He is easy to deal with, very friendly and approachable.", // CONFIRM WITH CLIENT (testimonial approval)
+    name: 'Ankit Sethiya', // TODO: confirm with client (testimonial attribution)
+    // TODO: no source text
     role: 'Managing Partner',
+    // TODO: no source text
     company: 'Professional services firm',
-    country: 'United Arab Emirates',
+    country: 'England', // TODO: confirm with client (testimonial attribution)
   },
 ];
 

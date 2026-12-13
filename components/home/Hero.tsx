@@ -12,20 +12,20 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // PRODUCTION: replace with approved editorial copy + licensed Dubai imagery.
 const HERO = {
-  eyebrow: 'UAE Business Consultancy — Dubai',
-  lines: ['Your vision', 'deserves a place', 'in Dubai.'],
-  body: 'Sparta G guides founders, groups and international companies through establishing a business in the UAE — jurisdiction, structure, licensing and banking, handled by one team from first call to issued license.',
-  primary: 'Book a Consultation',
+  eyebrow: 'Expert Team for',
+  lines: ['Business Setup', 'Consulting Across', 'Dubai & UAE'],
+  body: 'Available 24×7, our reputed team of experts is dedicated to turning your dream into reality through Business Setup in Dubai and the UAE, offering seamless company formation across all emirates.', // CONFIRM WITH CLIENT (24/7 support and service claims)
+  primary: 'Schedule A Consultation',
+  // TODO: no source text
   secondary: 'Explore Our Services',
   image: '/images/hero-dubai.webp',
 };
 
 const HERO_STATS = [
-  // sample numbers
-  { value: '10+', label: 'Years of experience' },
-  { value: '500+', label: 'Companies established' },
-  { value: '40+', label: 'Licenses handled' },
-  { value: '25+', label: 'Client countries' },
+  { value: '850+', label: 'Satisfaction Clients' }, // TODO: confirm with client; CONFIRM WITH CLIENT (legacy statistic)
+  { value: '850+', label: 'Satisfaction Clients' }, // TODO: confirm with client; CONFIRM WITH CLIENT (repeated legacy statistic)
+  { value: '40+', label: 'Completed Clients' }, // TODO: confirm with client; CONFIRM WITH CLIENT (legacy statistic)
+  { value: '19+', label: 'Expert Staffs' }, // TODO: confirm with client; CONFIRM WITH CLIENT (legacy statistic)
 ];
 
 export default function Hero() {
@@ -82,7 +82,7 @@ export default function Hero() {
                   >
                     {i === HERO.lines.length - 1 ? (
                       <>
-                        in <em className="italic text-gold-200">Dubai.</em>
+                        <em className="italic text-gold-200">Dubai</em> & UAE
                       </>
                     ) : (
                       line

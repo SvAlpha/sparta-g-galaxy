@@ -6,6 +6,7 @@ import CountUp from '@/components/ui/CountUp';
 import { JURISDICTIONS, PACKAGES, PROCESS, SERVICES, TESTIMONIALS } from '@/content/homepage';
 
 const TRUST_STATS = [
+  // TODO: no source text; CONFIRM WITH CLIENT before presenting these derived statistics.
   { value: SERVICES.length, label: 'Service lines' },
   { value: PACKAGES.length, label: 'Package options' },
   { value: PROCESS.length, label: 'Process stages' },
@@ -16,13 +17,14 @@ export default function Testimonials() {
   return (
     <Section tone="navy" ariaLabel="Client testimonials">
       <Container>
+        {/* TODO: no source text for the testimonial section lead. */}
         <SectionHeading
           align="center"
-          eyebrow="In their words"
+          eyebrow="Testimonials"
           tone="dark"
           title={
             <>
-              What <em className="italic text-gold-200">clients</em> tell us.
+              Our Happy <em className="italic text-gold-200">Clients</em> say About Us
             </>
           }
           lead="Clear guidance and continued support, from first meeting to launch."
